@@ -1,0 +1,247 @@
+---
+interface Stats {
+  icon: string;
+  value: string;
+  label: string;
+}
+
+const stats: Stats[] = [
+  { icon: '/images/icons/calendar.svg',
+    value: '2007',
+    label: 'год основания' },
+  {
+    icon: '/images/icons/location.svg',
+    value: '2 офиса',
+    label: 'в Великом Новгороде',
+  },
+  {
+    icon: '/images/icons/support.svg',
+    value: 'Поддержка\u00A024/7',
+    label: 'во время поездки',
+  },
+  {
+    icon: '/images/icons/users.svg',
+    value: '20 000+',
+    label: 'довольных туристов',
+  },
+];
+---
+
+<section class="hero">
+  <div class="hero__container container">
+    <div class="hero__content">
+      <p class="hero__subtitle">
+        Туристическое агентство №1 в Великом Новгороде
+      </p>
+
+      <h1 class="hero__title">
+        Путешествия,<br />
+        <span>которые остаются</span><br />
+        в памяти
+      </h1>
+
+      <p class="hero__description">
+        Подберём тур под ваш бюджет и задачи.<br />
+        На связи до, во время и после поездки.
+      </p>
+
+      <div class="hero__stats">
+        {
+          stats.map((stat, index) => (
+            <div class="hero__stat">
+              <img src={stat.icon} alt="иконка" aria-hidden="true" />
+              <div class="hero__stat-text">
+                <strong class="hero__stat-value">{stat.value}</strong>
+                <span class="hero__stat-label">{stat.label}</span>
+              </div>
+              {index < stats.length - 1 && (
+                <div class="hero__stat-divider" aria-hidden="true" />
+              )}
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding-top: 100px;
+    padding-bottom: 30px;
+    min-height: 60vh;
+    background: url('/images/hero-bg.webp') no-repeat center / cover;
+  }
+
+  /* Лёгкий оверлей чтобы текст читался */
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to right,
+      rgba(255, 255, 255, 0.75) 0%,
+      rgba(255, 255, 255, 0.3) 50%,
+      rgba(255, 255, 255, 0) 100%
+    );
+  }
+
+  .hero__container {
+    position: relative;
+    /* padding-top: 150px;
+    padding-bottom: 50px; */
+    width: 100%;
+    z-index: 1;
+  }
+
+  .hero__content {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  /* Подзаголовок */
+  .hero__subtitle {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--orange-color);
+  }
+
+  /* Заголовок */
+  .hero__title {
+    font-family: var(--font-body);
+    font-size: clamp(30px, 6vw, 56px);
+    font-weight: 600;
+    line-height: 1;
+  }
+
+  .hero__title span {
+    color: var(--orange-color);
+  }
+
+  /* Описание */
+  .hero__description {
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  /* Статистика */
+  .hero__stats {
+    display: flex;
+    background-color: #fff;
+    border-radius: 16px;
+    padding: 25px;
+    margin-top: 15px;
+    width: fit-content;
+  }
+
+  .hero__stat {
+    display: flex;
+    align-items: center;
+  }
+
+  .hero__stat img {
+    width: 40px;
+    height: 40px;
+  }
+
+  .hero__stat-divider {
+    width: 1px;
+    background: #b0b0b0;
+    align-self: stretch;
+    margin: 0 20px;
+    flex-shrink: 0;
+  }
+
+  .hero__stat-text {
+    display: flex;
+    flex-direction: column;
+    margin-left: 10px;
+  }
+
+  .hero__stat-value {
+    font-family: var(--font-title);
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text-color);
+    line-height: 1.2;
+  }
+
+  .hero__stat-label {
+    font-size: 13px;
+  }
+
+  /* ===== АДАПТИВ ===== */
+  @media (max-width: 1024px) {
+    .hero__stats {
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+  }
+
+  @media (max-width: 960px) {
+    .hero__stat-divider {
+      display: none;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .hero {
+      background-position: 70% center;
+    }
+
+    .hero__content {
+      max-width: 100%;
+      gap: 16px;
+    }
+
+    .hero__description {
+      font-size: 16px;
+    }
+
+    .hero__stats {
+      gap: 12px;
+      padding: 16px;
+    }
+
+    .hero__stat {
+      flex: 1 1 calc(50% - 12px);
+    }
+  }
+
+  @media (max-width: 480px) {
+    .hero::before {
+      background: linear-gradient(
+        to right,
+        rgba(255, 255, 255, 0.85) 0%,
+        rgba(255, 255, 255, 0.7) 60%,
+        rgba(255, 255, 255, 0.2) 100%
+      );
+    }
+    .hero__subtitle,
+    .hero__description {
+      font-size: 14px;
+    }
+    .hero__stats {
+      flex-direction: column;
+      gap: 20px;
+    }
+    .hero__stat {
+      flex: 1 1 100%;
+    }
+    .hero__stat img {
+      width: 35px;
+      height: 35px;
+    }
+    .hero__stat-text strong {
+      font-size: 16px;
+    }
+    .hero__stat-text span {
+      font-size: 12px;
+    }
+  }
+</style>

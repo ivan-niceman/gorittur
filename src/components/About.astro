@@ -1,0 +1,502 @@
+---
+interface TeamMember {
+  name: string;
+  since: string;
+  country: string;
+  photo: string;
+}
+
+interface Offices {
+  address: string;
+  team: TeamMember[];
+}
+
+const offices: Offices[] = [
+  {
+    address: 'Офис ул. Б.Московская',
+    team: [
+      { name: 'Арнаутова Ксения', since: '2010', country: 'Турция', photo: '/images/team/Ksenia-Arnautova1.jpg' },
+      { name: 'Касатова Ирина', since: '2011', country: 'Куба, Турция', photo: '/images/team/Irina-Kasatova1.jpg' },
+    ],
+  },
+  {
+    address: 'Офис ул. Кочетова',
+    team: [
+      { name: 'Пяткевич Диана', since: '2018', country: 'Куба', photo: '/images/team/Diana-Pyatkevich.jpg' },
+      { name: 'Малышева Галина', since: '2013', country: 'Шри-Ланка', photo: '/images/team/Galina-Malysheva1.jpg' },
+      { name: 'Сергеенко Наталья', since: '2014', country: 'Таиланд', photo: '/images/team/Natalia-Sergeenko.jpg' },
+    ],
+  },
+];
+---
+
+<section class="about" id="about">
+  <div class="about__container container">
+
+    <!-- Верхний блок: фото + текст + галерея -->
+    <div class="about__top">
+
+      <div class="about__photo">
+        <img src="/images/team/owner.jpg" alt="Игорь — основатель Горячей Путёвочки" loading="lazy" />
+      </div>
+
+      <div class="about__text">
+        <h2 class="about__label">О нас</h2>
+        <h2 class="about__title">Привет, я Игорь!</h2>
+
+        <p class="about__paragraph">
+          Я основал «Горячую Путёвочку» в 2007 году, чтобы помогать людям отдыхать комфортно, спокойно и без лишних переживаний.
+        </p>
+        <p class="about__paragraph">
+          За это время мы организовали отдых более чем для 20 000 туристов. Особенно приятно, что многие из них возвращаются к нам снова, рекомендуют нас друзьям и доверяют свои путешествия уже много лет.
+        </p>
+        <p class="about__paragraph">
+          Для нас важно не просто подобрать тур, а понять, каким вы видите свой идеальный отпуск. Поэтому мы честно рассказываем о направлениях, отелях и особенностях отдыха, помогаем выбрать лучший вариант под ваш бюджет и сопровождаем на всех этапах поездки.
+        </p>
+        <p class="about__paragraph">
+          Наша команда — опытные специалисты, которые любят путешествия и постоянно изучают новые курорты и отели, чтобы рекомендовать только проверенные решения.
+        </p>
+        <p class="about__paragraph">
+          Для нас каждая поездка — это ваши эмоции, впечатления и воспоминания, которые останутся с вами надолго.
+        </p>
+        <p class="about__paragraph">
+          Будем рады помочь вам найти путешествие, в которое захочется возвращаться снова и снова.
+        </p>
+
+        <div class="about__signature">
+          <img src="/images/signature.svg" alt="подпись" aria-hidden="true" />
+        </div>
+
+        <button type="button" class="about__video-btn" data-video-trigger>
+          Узнать больше обо мне
+          <img src="/images/icons/arrow-right.svg" alt="стрелка" aria-hidden="true" />
+        </button>
+      </div>
+
+    </div>
+
+    <!-- Наша команда -->
+    <div class="team">
+
+      <div class="team__intro">
+        <h2 class="team__title">Наша команда</h2>
+        <p class="team__description">
+          Каждый менеджер — профессионал с многолетним опытом работы и любовью к путешествиям.
+        </p>
+      </div>
+
+      {offices.map(office => (
+        <div class="team__office">
+          <div class="team__office-header">
+            <img src="/images/icons/location.svg" alt="иконка локации" aria-hidden="true" />
+            <h3 class="team__office-address">{office.address}</h3>
+          </div>
+
+          <div class="team__members">
+            {office.team.map(member => (
+              <div class="team__member">
+                <img src={member.photo} alt={member.name} class="team__member-photo" loading="lazy" />
+                <strong class="team__member-name">{member.name}</strong>
+                <p class="team__member-info">
+                  Работает с {member.since} года.<br>
+                  Любимая страна — {member.country}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          <a href="https://max.ru/goritputevka8" class="team__office-link" target="_blank" rel="noopener noreferrer" aria-label={`Написать в ${office.address}`}>
+            <svg fill="#FF6A01" viewBox="0 0 256 256" id="Flat" xmlns="http://www.w3.org/2000/svg">
+  <path d="M228.646,34.7676a11.96514,11.96514,0,0,0-12.21778-2.0752L31.87109,105.19729a11.99915,11.99915,0,0,0,2.03467,22.93457L84,138.15139v61.833a11.8137,11.8137,0,0,0,7.40771,11.08593,12.17148,12.17148,0,0,0,4.66846.94434,11.83219,11.83219,0,0,0,8.40918-3.5459l28.59619-28.59619L175.2749,217.003a11.89844,11.89844,0,0,0,7.88819,3.00195,12.112,12.112,0,0,0,3.72265-.59082,11.89762,11.89762,0,0,0,8.01319-8.73925L232.5127,46.542A11.97177,11.97177,0,0,0,228.646,34.7676ZM32.2749,116.71877a3.86572,3.86572,0,0,1,2.522-4.07617L203.97217,46.18044,87.07227,130.60769,35.47461,120.28811A3.86618,3.86618,0,0,1,32.2749,116.71877Zm66.55322,86.09375A3.99976,3.99976,0,0,1,92,199.9844V143.72048l35.064,30.85669ZM224.71484,44.7549,187.10107,208.88772a4.0003,4.0003,0,0,1-6.5415,2.10937l-86.1543-75.8164,129.66309-93.645A3.80732,3.80732,0,0,1,224.71484,44.7549Z"/>
+</svg>
+            Напишите нам
+          </a>
+        </div>
+      ))}
+
+    </div>
+
+  </div>
+</section>
+
+<!-- Видео-модалка -->
+<div class="video-modal" data-video-modal aria-hidden="true" role="dialog" aria-label="Видеообращение">
+  <div class="video-modal__overlay" data-video-close></div>
+  <div class="video-modal__content">
+    <button type="button" class="video-modal__close" data-video-close aria-label="Закрыть видео">
+      <img src="/images/icons/close.svg" alt="" width="20" height="20" aria-hidden="true" />
+    </button>
+    <video class="video-modal__video" controls playsinline preload="none">
+      <source src="/videos/igor-intro.mp4" type="video/mp4" />
+      Ваш браузер не поддерживает видео.
+    </video>
+  </div>
+</div>
+
+<style>
+  .about {
+    padding-top: var(--section-pt);
+  }
+
+  /* ===== ВЕРХНИЙ БЛОК ===== */
+  .about__top {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-radius: 20px;
+    overflow: hidden;
+    background: #fff;
+  }
+
+  .about__photo {
+    height: 100%;
+    min-height: 420px;
+  }
+
+  .about__photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .about__text {
+    padding: 0 0 0 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .about__label {
+    font-size: var(--title-font-size);
+    font-weight: 600;
+    color: var(--orange-color);
+    text-transform: uppercase;
+  }
+
+  .about__title {
+    font-size: var(--title-font-size);
+    margin-bottom: 8px;
+  }
+
+  .about__paragraph {
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  .about__signature {
+    display: flex;
+    align-items: center;
+    margin-top: 8px;
+  }
+
+  .about__signature img {
+    width: 150px;
+    height: auto;
+  }
+
+  .about__video-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    align-self: flex-start;
+    margin-top: 15px;
+    padding: 5px 10px;
+    height: 50px;
+    max-width: 300px;
+    width: 100%;
+    background-color: var(--orange-color);
+    color: #fff;
+    font-size: 16px;
+    font-weight: 500;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+  }
+
+  .about__video-btn:hover {
+    background-color: #e55f00;
+  }
+
+  .about__video-btn img {
+    transition: transform .3s;
+  }
+
+  .about__video-btn:hover img {
+    transform: translateX(4px);
+  }
+
+  /* ===== НАША КОМАНДА ===== */
+  .team {
+    margin-top: 64px;
+    display: grid;
+    grid-template-columns: 0.8fr 1.1fr 1.6fr;
+    gap: 32px;
+    align-items: start;
+  }
+
+  .team__title {
+    font-size: var(--title-font-size);
+    margin-bottom: 12px;
+  }
+
+  .team__description {
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.6;
+  }
+
+  .team__office {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    height: 100%;
+  }
+
+  .team__office:last-child {
+    border-left: 1px solid #e0e0e0;
+    padding-left: 32px;
+    height: 80%;
+  }
+
+  .team__office-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .team__office-header img {
+    width: 30px;  
+    height: 30px;
+  }
+
+  .team__office-address {
+    font-size: 18px;
+    font-weight: 700;
+  }
+
+  .team__members {
+    display: flex;
+    flex-grow: 1;
+    gap: 24px;
+  }
+
+  .team__member {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+  }
+
+  .team__member-photo {
+    max-width: 120px;
+    width: 100%;
+    height: 120px;
+    margin-inline: auto;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  .team__member-name {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-color);
+  }
+
+  .team__member-info {
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .team__office-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 24px;
+    border: 1.5px solid var(--orange-color);
+    border-radius: 10px;
+    color: var(--orange-color);
+    font-size: 14px;
+    font-weight: 600;
+    transition: background-color 0.3s, color 0.3s;
+  }
+
+
+  .team__office-link svg {
+    width: 30px;
+    height: 30px;
+    transition: fill 0.3s;
+  }
+
+  .team__office-link:hover {
+    background-color: var(--orange-color);
+    color: #fff;
+  }
+
+  .team__office-link:hover svg {
+    fill: #fff;
+  }
+
+  /* ===== ВИДЕО-МОДАЛКА ===== */
+  .video-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 300;
+    visibility: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .video-modal.is-open {
+    visibility: visible;
+  }
+
+  .video-modal__overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    opacity: 0;
+    transition: opacity 0.3s;
+    cursor: pointer;
+  }
+
+  .video-modal.is-open .video-modal__overlay {
+    opacity: 1;
+  }
+
+  .video-modal__content {
+    position: relative;
+    width: 100%;
+    max-width: 800px;
+    background: #000;
+    border-radius: 16px;
+    overflow: hidden;
+    transform: scale(0.95);
+    opacity: 0;
+    transition: transform 0.3s, opacity 0.3s;
+  }
+
+  .video-modal.is-open .video-modal__content {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  .video-modal__video {
+    display: block;
+    width: 100%;
+    max-height: 80vh;
+  }
+
+  .video-modal__close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 1;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+
+  /* ===== АДАПТИВ ===== */
+  @media (max-width: 1024px) {
+    .team {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+
+    .team__office:last-child {
+      border-left: none;
+      padding-left: 0;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .about__top {
+      grid-template-columns: 1fr;
+    }
+
+    .about__photo {
+      min-height: 280px;
+    }
+
+    .about__text {
+      padding: 25px 0 0;
+    }
+
+    .team {
+      gap: 32px;
+    }
+
+    .team__members {
+      gap: 16px;
+    }
+
+    .team__member {
+      width: calc(50% - 8px);
+    }
+  }
+
+  @media (max-width: 480px) {
+    .about__paragraph {
+      font-size: 14px;
+    }
+    .about__video-btn {
+      width: 100%;
+      justify-content: center;
+    }
+
+    .team__member-photo {
+      width: 80px;
+      height: 80px;
+    }
+
+    .team__member-name {
+      font-size: 13px;
+    }
+
+    .team__member-info {
+      font-size: 11px;
+      line-height: 1.1;
+    }
+
+    .team__office-link {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+</style>
+
+<script lang="ts">
+  const trigger = document.querySelector('[data-video-trigger]');
+  const modal = document.querySelector('[data-video-modal]');
+  const closeButtons = modal?.querySelectorAll('[data-video-close]');
+  const video = modal?.querySelector('video');
+
+  function openModal() {
+    modal?.classList.add('is-open');
+    modal?.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal() {
+    modal?.classList.remove('is-open');
+    modal?.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    video?.pause();
+  }
+
+  trigger?.addEventListener('click', openModal);
+  closeButtons?.forEach(btn => btn.addEventListener('click', closeModal));
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeModal();
+  });
+</script>

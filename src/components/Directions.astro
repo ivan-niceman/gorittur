@@ -1,0 +1,194 @@
+---
+interface Reasons {
+  title: string;
+  description: string;
+  icon: string;
+}
+
+const reasons: Reasons[] = [
+  {
+    title: 'Работаем с 2007 года',
+    description: '17 лет на туристическом рынке и тысячи успешно организованных путешествий',
+    icon: 'shield',
+  },
+  {
+    title: '2 офиса в Великом Новгороде',
+    description: 'Удобно прийти, обсудить, получить поддержку',
+    icon: 'location',
+  },
+  {
+    title: 'Поддержка 24/7',
+    description: 'Всегда на связи до, во время и после поездки',
+    icon: 'support',
+  },
+  {
+    title: '20 000+ довольных туристов',
+    description: 'Гордимся доверием клиентов и их рекомендациями',
+    icon: 'users',
+  },
+  {
+    title: 'Работаем только с надёжными туроператорами',
+    description: 'Только надёжные партнёры и проверенные отели',
+    icon: 'badge',
+  },
+  {
+    title: 'На связи 24/7 во время путешествия',
+    description: 'Решаем любые вопросы оперативно',
+    icon: 'heart',
+  },
+  {
+    title: 'Помогаем при изменениях рейсов',
+    description: 'Перестановка билетов, маршруты, поддержка на всех этапах',
+    icon: 'plane',
+  },
+  {
+    title: 'Честные рекомендации',
+    description: 'Подбираем то, что действительно подойдёт именно вам',
+    icon: 'thumb',
+  },
+];
+---
+
+<section class="directions" id="directions">
+  <div class="directions__container container">
+
+    <!-- Заголовок секции -->
+    <div class="directions__header">
+      <h2 class="directions__title">Популярные направления</h2>
+  <!-- <div class="tv-search-form tv-moduleid-9975171"></div>
+  <script type="text/javascript" src="//tourvisor.ru/module/init.js"></script> -->
+      </div>
+
+    <!-- Почему нам доверяют -->
+    <div class="trust">
+      <h2 class="trust__title">Почему нам доверяют</h2>
+      <div class="trust__grid">
+        {reasons.map(reason => (
+          <div class="trust__item">
+            <div class="trust__icon" aria-hidden="true">
+              <img src={`/images/icons/${reason.icon}.svg`} alt={reason.icon} />
+            </div>
+            <div class="trust__text">
+              <strong class="trust__item-title">{reason.title}</strong>
+              <p class="trust__item-desc">{reason.description}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .directions {
+    padding-top: var(--section-pt);
+  }
+
+  /* Заголовок секции */
+  .directions__title {
+    font-size: var(--title-font-size);
+    margin-bottom: 50px;
+  }
+
+  /* ===== ПОЧЕМУ НАМ ДОВЕРЯЮТ ===== */
+  .trust {
+    margin-top: 64px;
+  }
+
+  .trust__title {
+    font-size: var(--title-font-size);
+    margin-bottom: 32px;
+  }
+
+  .trust__grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 32px 24px;
+  }
+
+  .trust__item {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+
+  .trust__icon {
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+  }
+
+  .trust__icon img {
+    width: 30px;
+    height: 30px;
+  }
+
+  .trust__text {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .trust__item-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-color);
+    line-height: 1.3;
+  }
+
+  .trust__item-desc {
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.5;
+  }
+
+  /* ===== АДАПТИВ ===== */
+  @media (max-width: 1024px) {
+    .directions__grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .directions__grid .direction-card:nth-child(n+4) {
+      display: none;
+    }
+
+    .trust__grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 768px) {
+    .directions__grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .directions__grid .direction-card:nth-child(n+4) {
+      display: none;
+    }
+
+    .directions__grid .direction-card:nth-child(3) {
+      display: none;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .directions__header {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .directions__grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .directions__grid .direction-card {
+      display: block;
+    }
+
+    .trust__grid {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+  }
+</style>

@@ -1,0 +1,67 @@
+---
+interface Props {
+  class?: string;
+  linkClass?: string;
+  variant: 'header' | 'drawer' | 'footer';
+}
+const { variant } = Astro.props;
+
+const navLinks = [
+  { label: 'Направления', href: '#directions' },
+  { label: 'О нас', href: '#about' },
+  { label: 'Отзывы', href: '#reviews' },
+  { label: 'Как забронировать', href: '#how-to-book' },
+  { label: 'Блог', href: '/blog' },
+  { label: 'Контакты', href: '#contacts' },
+];
+---
+
+<ul class={`nav-list nav-list--${variant}`} role="list">
+  {navLinks.map(link => (
+    <li>
+      <a href={link.href} class="nav-list__link">{link.label}</a>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .nav-list--header {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+  }
+
+  .nav-list--drawer {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .nav-list--footer {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .nav-list__link {
+    display: block;
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--text-color);
+    transition: color 0.2s;
+  }
+
+  .nav-list--footer .nav-list__link {
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 14px;
+  }
+
+  .nav-list--footer .nav-list__link:hover {
+    color: var(--orange-color);
+  } 
+
+   /* Общие стили для всех вариантов */
+  .nav-list__link:hover {
+    color: var(--orange-color);
+  }
+</style>

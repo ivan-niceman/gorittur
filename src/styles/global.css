@@ -1,0 +1,107 @@
+/* ===== AKROBAT ===== */
+@font-face {
+  font-family: 'Akrobat';
+  src: url('/fonts/Akrobat/Akrobat-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Akrobat';
+  src: url('/fonts/Akrobat/Akrobat-SemiBold.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Akrobat';
+  src: url('/fonts/Akrobat/Akrobat-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ===== ONEST ===== */
+@font-face {
+  font-family: 'Onest';
+  src: url('/fonts/Onest/Onest-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Onest';
+  src: url('/fonts/Onest/Onest-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Onest';
+  src: url('/fonts/Onest/Onest-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --font-title: 'Akrobat', sans-serif;
+  --font-body: 'Onest', sans-serif;
+  --text-color: #0C4469;
+  /* --text-color: #022336; */
+  --light-blue-color: #3392FF;
+  --orange-color: #FF6A01;
+  --yellow-color: #FFB400;
+  --body-bg: #FDFDFD;
+
+  --container-width: 1200px;
+  --container-padding: 0 30px;
+
+  --title-font-size: clamp(24px, 3vw, 32px);
+  --section-pt: 64px;
+}
+
+@media (max-width: 425px) {
+  :root {
+    --container-padding: 0 15px;
+    --section-pt: 40px;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  font-weight: 400;
+  background-color: var(--body-bg);
+  color: var(--text-color);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: var(--title-font-size);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: var(--text-color);
+}
+
+.container {
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: var(--container-padding);
+}

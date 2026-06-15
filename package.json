@@ -1,5 +1,5 @@
 {
-  "name": "hot-trip-astro",
+  "name": "hot-putevka",
   "type": "module",
   "version": "0.0.1",
   "engines": {
@@ -12,6 +12,26 @@
     "astro": "astro"
   },
   "dependencies": {
-    "astro": "^6.4.2"
-  }
+    "astro": "^6.4.6"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.9",
+    "@eslint/js": "^9.39.4",
+    "eslint": "^9.39.4",
+    "eslint-plugin-astro": "^1.7.0",
+    "globals": "^17.6.0",
+    "postcss": "^8.5.15",
+    "postcss-preset-env": "^11.3.0",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.61.0"
+  },
+  "allowScripts": {
+    "esbuild@0.27.7": true,
+    "sharp@0.34.5": true
+  },
+  "browserslist": [
+    "> 0.3%",
+    "last 2 versions",
+    "not dead"
+  ]
 }

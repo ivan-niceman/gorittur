@@ -1,0 +1,247 @@
+---
+import NavLinks from './NavLinks.astro';
+
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="footer__container container">
+
+    <div class="footer__top">
+
+      <!-- Логотип и описание -->
+      <div class="footer__brand">
+        <a href="/" class="footer__logo" aria-label="Горячая путёвочка — главная">
+          <img src="/images/logo-white.svg" alt="Горячая путёвочка" />
+        </a>
+        <p class="footer__description">
+          Создаём путешествия, в которые хочется возвращаться
+        </p>
+
+        <div class="footer__socials">
+          <a href="https://max.ru/goritputevka8" class="footer__social" target="_blank" rel="noopener noreferrer" aria-label="Max">
+            <img src="/images/icons/max.svg" alt="Max" aria-hidden="true" />
+          </a>
+          <a href="https://t.me/goritputevka" class="footer__social" target="_blank" rel="noopener noreferrer" aria-label="Telegram">
+            <img src="/images/icons/tg.svg" alt="Telegram" aria-hidden="true" />
+          </a>
+          <a href="https://vk.ru/goritputevka8" class="footer__social" target="_blank" rel="noopener noreferrer" aria-label="ВКонтакте">
+            <img src="/images/icons/vk.svg" alt="ВКонтакте" aria-hidden="true" />
+          </a>
+        </div>
+      </div>
+
+      <!-- Навигация -->
+      <nav class="footer__nav" aria-label="Навигация по сайту">
+        <strong class="footer__nav-title">Меню</strong>
+        <NavLinks variant="footer" />
+      </nav>
+
+      <!-- Контакты -->
+      <div class="footer__contacts">
+        <strong class="footer__contacts-title">Свяжитесь с нами</strong>
+
+        <ul class="footer__contacts-list" role="list">
+          <li class="footer__contacts-item address">
+              <div>
+                <img src="/images/icons/location.svg" alt="иконка" aria-hidden="true" />
+                <address>
+                    Офис на ул. Кочетова, д.8
+                </address>
+              </div>
+            <div>
+              <img src="/images/icons/phone.svg" alt="иконка" aria-hidden="true" />
+              <a href="tel:+78162670107">+7 (8162) 67-01-07</a>
+            </div>
+          </li>
+          <li class="footer__contacts-item">
+            <img src="/images/icons/location.svg" alt="иконка" aria-hidden="true" />
+            <address>
+                Офис на ул. Большой Московской, д.61, к.1
+            </address>
+          </li>
+          <li class="footer__contacts-item">
+            <img src="/images/icons/phone.svg" alt="иконка" aria-hidden="true" />
+            <a href="tel:+78162670107">+7 (8162) 67-01-07</a>
+          </li>
+          <li class="footer__contacts-item">
+            <img src="/images/icons/clock.svg" alt="" aria-hidden="true" />
+            <span>Ежедневно с 10:00 до 20:00</span>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- Нижняя строка -->
+    <div class="footer__bottom">
+      <p class="footer__copyright">
+        © {currentYear} Горячая Путёвочка. Все права защищены.
+      </p>
+      <a href="/privacy" class="footer__legal-link" target="_blank" rel="noopener noreferrer">Политика конфиденциальности</a>
+    </div>
+
+  </div>
+</footer>
+
+<style>
+  .footer {
+    background: #03263d;
+    color: #fff;
+    padding: 56px 0 24px;
+  }
+
+  .footer__top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 40px 20px;
+  }
+
+  /* Бренд */
+  .footer__brand {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .footer__logo {
+    width: fit-content;
+  }
+  .footer__logo img {
+    height: 48px;
+    width: auto;
+  }
+
+  .footer__description {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.6);
+    line-height: 1.6;
+    max-width: 280px;
+  }
+
+  .footer__socials {
+    display: flex;
+    gap: 10px;
+    width: fit-content;
+  }
+
+  .footer__social {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    transform: translateY(0);
+    transition: transform 0.2s;
+  }
+
+  .footer__social:hover {
+    transform: translateY(-2px);
+  }
+
+  /* Навигация */
+  .footer__nav {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .footer__nav-title,
+  .footer__contacts-title {
+    font-family: var(--font-title);
+    font-size: 20px;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  /* Контакты */
+  .footer__contacts {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .footer__contacts-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .footer__contacts-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.75);
+    line-height: 1.5;
+  }
+
+  .footer__contacts-item.address {
+    flex-direction: column;
+  }
+  .footer__contacts-item.address div {
+    display: flex;
+    gap: 10px;
+  }
+
+  .footer__contacts-item img {
+    width: 20px;
+    height: 20px;
+  }
+
+  .footer__contacts-item a {
+    color: rgba(255, 255, 255, 0.75);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer__contacts-item a:hover {
+    color: var(--orange-color);
+  }
+
+  /* Нижняя строка */
+  .footer__bottom {
+    margin-top: 48px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .footer__copyright {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.5);
+  }
+
+  .footer__legal-link {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.5);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer__legal-link:hover {
+    color: #fff;
+  }
+
+  @media (max-width: 640px) {
+    .footer {
+      padding: 40px 0 20px;
+    }
+
+    .footer__top {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+
+    .footer__bottom {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+    }
+  }
+</style>
