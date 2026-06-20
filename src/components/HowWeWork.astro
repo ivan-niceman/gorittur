@@ -1,0 +1,153 @@
+---
+interface Step {
+  number: string;
+  icon: string;
+  title: string;
+  description: string;
+}
+
+const steps: Step[] = [
+  {
+    number: '1',
+    icon: '/images/icons/2.svg',
+    title: 'Вы оставляете заявку',
+    description: 'Через сайт, мессенджер или по телефону',
+  },
+  {
+    number: '2',
+    icon: '/images/icons/3.svg',
+    title: 'Мы уточняем задачи',
+    description: 'Подбираем лучшие варианты под ваш бюджет и пожелания',
+  },
+  {
+    number: '3',
+    icon: '/images/icons/4.svg',
+    title: 'Подбираем и бронируем',
+    description: 'Предлагаем и бронируем подходящий вам вариант',
+  },
+  {
+    number: '4',
+    icon: '/images/icons/5.svg',
+    title: 'Сопровождаем поездку',
+    description: 'На связи 24/7 на протяжении всей поездки',
+  },
+];
+---
+
+<section class="how-we-work" id="how-to-book">
+  <div class="how-we-work__container container">
+
+    <h2 class="how-we-work__title">Как мы работаем</h2>
+
+    <div class="how-we-work__steps">
+      {steps.map((step) => (
+        <div class="step">
+            <div class="step__header">
+              <span class="step__number">{step.number}</span>
+              <img src={step.icon} alt="иконка" class="step__icon" aria-hidden="true" />
+            </div>
+  
+            <div class="step__text">
+              <strong class="step__title">{step.title}</strong>
+              <p class="step__description">{step.description}</p>
+            </div>
+          </div>
+      ))}
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .how-we-work {
+    padding-top: var(--section-pt);
+  }
+
+  .how-we-work__title {
+    margin-bottom: 48px;
+  }
+
+  .how-we-work__steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+
+  .step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 20px;
+  }
+
+  .step__header {
+    display: flex;
+    gap: 15px;
+  }
+
+  .step__number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border: 2px solid var(--orange-color);
+    border-radius: 50%;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--orange-color);
+  }
+
+  .step__icon {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+  }
+
+  .step__text {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .step__title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-color);
+    line-height: 1.3;
+  }
+
+  .step__description {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  /* ===== АДАПТИВ ===== */
+  @media (max-width: 1024px) {
+    .how-we-work__steps {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 40px 24px;
+    }
+
+    .step__connector {
+      display: none;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .how-we-work__title {
+      margin-bottom: 32px;
+    }
+
+    .how-we-work__steps {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+
+    .step__icon {
+      width: 64px;
+      height: 64px;
+    }
+  }
+</style>

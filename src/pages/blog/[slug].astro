@@ -1,0 +1,90 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts.map(post => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+
+<Layout title={post.data.title} description={post.data.description}>
+  <Header />
+  <main>
+    <article class="post">
+      <div class="post__container container">
+        <img src={post.data.image} alt={post.data.title} class="post__img" />
+        <h1 class="post__title">{post.data.title}</h1>
+
+        <div class="post__content">
+          <Content />
+        </div>
+
+        <a href="/blog" class="post__back">← Все статьи</a>
+      </div>
+    </article>
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .post {
+    padding-top: 100px;
+  }
+
+  .post .post__container {
+    padding-top: var(--section-pt);
+  }
+
+  .post__img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 16px;
+    margin-bottom: 24px;
+  }
+
+  .post__title {
+    margin-bottom: 32px;
+  }
+
+  .post__content {
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  .post__content :global(h2) {
+    margin-top: 32px;
+    margin-bottom: 12px;
+  }
+
+  .post__content :global(p) {
+    margin-bottom: 16px;
+  }
+
+  .post__back {
+    display: inline-block;
+    margin-top: 40px;
+    font-weight: 600;
+    color: var(--orange-color);
+    text-decoration: none;
+  }
+
+  @media (max-width: 640px) {
+    .post {
+      padding: 40px 0 60px;
+    }
+  }
+</style>

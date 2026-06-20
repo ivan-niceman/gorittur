@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import ScrollToTop from '../components/ScrollToTop.astro';
 
 interface Props {
   title: string;
@@ -19,7 +20,7 @@ const { title, description } = Astro.props;
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="shortcut icon" href="/favicon.ico" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-icon.png" />
-    <meta name="apple-mobile-web-app-title" content="горячаяпутевочка" />
+    <meta name="apple-mobile-web-app-title" content="горячая путевочка" />
     <link rel="manifest" href="/site.webmanifest" />
 		<meta name="viewport" content="width=device-width" />
 
@@ -32,5 +33,6 @@ const { title, description } = Astro.props;
 	</head>
 	<body>
 			<slot />
+			<ScrollToTop />
 	</body>
 </html>

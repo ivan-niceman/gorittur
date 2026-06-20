@@ -1,0 +1,592 @@
+---
+interface Review {
+  name: string;
+  rating: number;
+  text: string;
+  date: string;
+  video: string;
+}
+
+const reviews: Review[] = [
+  {
+    name: 'Мария, Турция',
+    rating: 5,
+    text: 'Спасибо вам за идеальный отдых! Всё было организовано на высшем уровне.',
+    date: '12 мая 2024',
+    video: '/videos/feedback/feedback-1.mp4',
+  },
+  {
+    name: 'Семья Смирновых, ОАЭ',
+    rating: 5,
+    text: 'Отличный сервис и помощь на всех этапах. Теперь только к вам!',
+    date: '4 апреля 2024',
+    video: '/videos/feedback/feedback-2.mp4',
+  },
+  {
+    name: 'Алексей и Анна, Таиланд',
+    rating: 5,
+    text: 'Ребята знают своё дело. Отдых превзошёл все ожидания!',
+    date: '28 марта 2024',
+    video: '/videos/feedback/feedback-1.mp4',
+  },
+  {
+    name: 'Семья Ивановых, Египет',
+    rating: 5,
+    text: 'Очень понравилось! Обязательно обратимся ещё раз.',
+    date: '15 февраля 2024',
+    video: '/videos/feedback/feedback-2.mp4',
+  },
+  {
+    name: 'Ольга, Мальдивы',
+    rating: 5,
+    text: 'Лучший отдых в моей жизни, спасибо команде!',
+    date: '2 февраля 2024',
+    video: '/videos/feedback/feedback-1.mp4',
+  },
+];
+---
+
+<section class="reviews" id="reviews">
+  <div class="reviews__container container">
+
+    <p class="reviews__label">Отзывы наших туристов</p>
+    <h2 class="reviews__title">Нам доверяют свой отдых</h2>
+
+    <div class="reviews__slider-wrapper">
+      <button type="button" class="reviews__arrow reviews__arrow--prev" aria-label="Предыдущий отзыв">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+          <path d="M13 4l-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+
+      <div class="reviews__viewport">
+        <div class="reviews__track">
+          {reviews.map(review => (
+            <div class="review-card">
+              <button
+                type="button"
+                class="review-card__media"
+                data-review-trigger
+                data-video-src={review.video}
+                aria-label={`Смотреть видеоотзыв: ${review.name}`}
+              >
+                <video
+                  class="review-card__video"
+                  src={review.video}
+                  preload="metadata"
+                  muted
+                  playsinline
+                  aria-hidden="true"
+                ></video>
+                <span class="review-card__play" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
+                    <path d="M6 4l10 6-10 6V4z" fill="currentColor"/>
+                  </svg>
+                </span>
+              </button>
+
+              <div class="review-card__content">
+                <strong class="review-card__name">{review.name}</strong>
+
+                <div class="review-card__rating" aria-label={`Оценка ${review.rating} из 5`}>
+                  {Array.from({ length: review.rating }).map(() => (
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <path d="M8 1l2.2 4.5 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L1 6.2l5-.7L8 1z" fill="var(--orange-color)"/>
+                    </svg>
+                  ))}
+                </div>
+
+                <p class="review-card__text">«{review.text}»</p>
+                <span class="review-card__date">{review.date}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <button type="button" class="reviews__arrow reviews__arrow--next" aria-label="Следующий отзыв">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+          <path d="M7 4l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="reviews__dots" role="tablist" aria-label="Навигация по отзывам"></div>
+
+  </div>
+</section>
+
+<!-- Видео-модалка отзывов -->
+<div class="video-modal" data-review-modal aria-hidden="true" role="dialog" aria-label="Видеоотзыв">
+  <div class="video-modal__overlay" data-review-close></div>
+  <div class="video-modal__content">
+    <button type="button" class="video-modal__close" data-review-close aria-label="Закрыть видео">
+      <img src="/images/icons/close.svg" alt="закрыть" width="20" height="20" aria-hidden="true" />
+    </button>
+    <video class="video-modal__video" controls playsinline preload="none">
+      Ваш браузер не поддерживает видео.
+    </video>
+  </div>
+</div>
+
+<style>
+  .reviews {
+    padding-top: var(--section-pt);
+  }
+
+  .reviews__label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--orange-color);
+    margin-bottom: 8px;
+  }
+
+  .reviews__title {
+    margin-bottom: 32px;
+  }
+
+  /* ===== СЛАЙДЕР ===== */
+  .reviews__slider-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .reviews__viewport {
+    overflow: hidden;
+    flex: 1;
+  }
+
+  .reviews__track {
+    display: flex;
+    margin-bottom: 24px;
+    transition: transform 0.4s ease;
+  }
+
+  /* Карточка — горизонтальная: медиа слева, текст справа */
+  .review-card {
+    margin-right: 20px;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+    display: flex;
+    flex-direction: row;
+  }
+
+  .review-card__media {
+    position: relative;
+    display: block;
+    width: 38%;
+    flex-shrink: 0;
+    padding: 0;
+    cursor: pointer;
+    background: none;
+  }
+
+  .review-card__video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 16px;
+    pointer-events: none;
+  }
+
+  .review-card__play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #fff;
+    color: var(--text-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s;
+  }
+
+  .review-card__media:hover .review-card__play {
+    transform: translate(-50%, -50%) scale(1.08);
+  }
+
+  .review-card__content {
+    padding: 0 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .review-card__name {
+    font-family: var(--font-title);
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-color);
+    line-height: 1.3;
+  }
+
+  .review-card__rating {
+    display: flex;
+    gap: 2px;
+  }
+
+  .review-card__text {
+    font-size: 13px;
+    color: #555;
+    line-height: 1.5;
+    flex: 1;
+  }
+
+  .review-card__date {
+    font-size: 12px;
+    color: #999;
+  }
+
+  /* Стрелки — видны всегда */
+  .reviews__arrow {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: #fff;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-color);
+    cursor: pointer;
+    transition: background-color 0.2s;
+    z-index: 1;
+  }
+
+  .reviews__arrow:hover {
+    background-color: #f5f5f5;
+  }
+
+  .reviews__arrow--prev {
+    transform: translateX(-40%);
+  }
+
+  .reviews__arrow--next {
+    right: 0;
+    transform: translateX(40%);
+  }
+
+  /* Точки навигации — видны всегда */
+  .reviews__dots {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 10px;
+    gap: 8px;
+  }
+
+  :global(.reviews__dot) {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background-color: #d4d4d8;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    transition: width .2s, height .2s, background-color 0.2s;
+  }
+
+  :global(.reviews__dot.is-active) {
+    width: 9px;
+    height: 9px;
+    background-color: var(--orange-color);
+  }
+
+  /* ===== ВИДЕО-МОДАЛКА ===== */
+  .video-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 300;
+    visibility: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .video-modal.is-open {
+    visibility: visible;
+  }
+
+  .video-modal__overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    opacity: 0;
+    transition: opacity 0.3s;
+    cursor: pointer;
+  }
+
+  .video-modal.is-open .video-modal__overlay {
+    opacity: 1;
+  }
+
+  .video-modal__content {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+    background: #000;
+    border-radius: 16px;
+    overflow: hidden;
+    transform: scale(0.95);
+    opacity: 0;
+    transition: transform 0.3s, opacity 0.3s;
+  }
+
+  .video-modal.is-open .video-modal__content {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  .video-modal__video {
+    display: block;
+    width: 100%;
+    max-height: 90vh;
+  }
+
+  .video-modal__close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 1;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.15);
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.2s;
+  }
+
+  .video-modal__close:hover {
+    background-color: rgba(255, 255, 255, 0.3);
+  }
+
+  /* ===== АДАПТИВ ===== */
+  /* @media (max-width: 1024px) {
+    .review-card {
+      flex: 0 0 calc((100% - 20px) / 2);
+    }
+  } */
+
+  @media (max-width: 640px) {
+    .review-card {
+      /* flex: 0 0 100%; */
+      flex-direction: column;
+    }
+
+    .review-card__media {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      height: 500px;
+    }
+
+    .reviews__arrow {
+      width: 34px;
+      height: 34px;
+    }
+  }
+</style>
+
+<script>
+  // ===== Видео-модалка для отзывов =====
+  const reviewTriggers = document.querySelectorAll<HTMLButtonElement>('[data-review-trigger]');
+  const reviewModal = document.querySelector('[data-review-modal]');
+  const reviewCloseButtons = reviewModal?.querySelectorAll('[data-review-close]');
+  const reviewVideo = reviewModal?.querySelector<HTMLVideoElement>('video');
+
+  function openReviewModal(videoSrc: string) {
+    if (reviewVideo) {
+      reviewVideo.src = videoSrc;
+    }
+    reviewModal?.classList.add('is-open');
+    reviewModal?.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    reviewVideo?.play().catch(() => {});
+  }
+
+  function closeReviewModal() {
+    reviewModal?.classList.remove('is-open');
+    reviewModal?.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    if (reviewVideo) {
+      reviewVideo.pause();
+      reviewVideo.src = '';
+    }
+  }
+
+  reviewTriggers.forEach(trigger => {
+    trigger.addEventListener('click', () => {
+      const src = trigger.dataset.videoSrc;
+      if (src) openReviewModal(src);
+    });
+  });
+
+  reviewCloseButtons?.forEach(btn => btn.addEventListener('click', closeReviewModal));
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeReviewModal();
+  });
+
+  // ===== Бесконечный слайдер =====
+const viewport = document.querySelector<HTMLElement>('.reviews__viewport');
+const track = document.querySelector<HTMLElement>('.reviews__track');
+const dotsContainer = document.querySelector<HTMLElement>('.reviews__dots');
+const nextBtn = document.querySelector<HTMLButtonElement>('.reviews__arrow--next');
+const prevBtn = document.querySelector<HTMLButtonElement>('.reviews__arrow--prev');
+
+if (track && viewport) {
+  // Сохраняем как константы — TypeScript теперь точно знает что они не null
+  const safeTrack: HTMLElement = track;
+  const safeViewport: HTMLElement = viewport;
+
+  // Дальше везде используем safeTrack вместо track
+  const originalSlides = Array.from(safeTrack.querySelectorAll<HTMLElement>('.review-card'));
+  const totalOriginal = originalSlides.length;
+
+  originalSlides.forEach(slide => {
+    const cloneEnd = slide.cloneNode(true) as HTMLElement;
+    cloneEnd.setAttribute('aria-hidden', 'true');
+    safeTrack.appendChild(cloneEnd);
+  });
+
+  originalSlides.forEach(slide => {
+    const cloneStart = slide.cloneNode(true) as HTMLElement;
+    cloneStart.setAttribute('aria-hidden', 'true');
+    safeTrack.prepend(cloneStart);
+  });
+
+  const allSlides = Array.from(safeTrack.querySelectorAll<HTMLElement>('.review-card'));
+
+  let currentIndex = totalOriginal;
+  let perView = 3;
+  let isTransitioning = false;
+
+  function getPerView(): number {
+    const width = window.innerWidth;
+    if (width <= 640) return 1;
+    if (width <= 1024) return 2;
+    return 3;
+  }
+
+  function getSlideStep(): number {
+    if (allSlides.length < 2) return allSlides[0]?.getBoundingClientRect().width ?? 0;
+    return allSlides[totalOriginal + 1].offsetLeft - allSlides[totalOriginal].offsetLeft;
+  }
+
+  function renderDots() {
+  if (!dotsContainer) return;
+  dotsContainer.innerHTML = '';
+
+  for (let i = 0; i < totalOriginal; i++) {
+    const dot = document.createElement('button');
+    dot.type = 'button';
+    dot.className = 'reviews__dot';
+    dot.setAttribute('role', 'tab');
+    dot.setAttribute('aria-label', `Перейти к отзыву ${i + 1}`);
+    if (i === 0) {
+      dot.classList.add('is-active');
+      dot.setAttribute('aria-selected', 'true');
+    } else {
+      dot.setAttribute('aria-selected', 'false');
+    }
+    dot.addEventListener('click', () => goToSlide(i + totalOriginal));
+    dotsContainer.appendChild(dot);
+  }
+}
+
+function updateDots() {
+  const dots = dotsContainer?.querySelectorAll('.reviews__dot');
+  // Нормализуем индекс к диапазону оригинальных слайдов
+  let normalizedIndex = currentIndex - totalOriginal;
+  normalizedIndex = ((normalizedIndex % totalOriginal) + totalOriginal) % totalOriginal;
+
+  dots?.forEach((dot, i) => {
+    dot.classList.toggle('is-active', i === normalizedIndex);
+    dot.setAttribute('aria-selected', String(i === normalizedIndex));
+  });
+}
+
+  function goToSlide(index: number, animated = true) {
+    if (isTransitioning) return;
+    isTransitioning = true;
+    currentIndex = index;
+
+    const step = getSlideStep();
+    safeTrack.style.transition = animated ? 'transform 0.4s ease' : 'none';
+    safeTrack.style.transform = `translateX(-${currentIndex * step}px)`;
+
+    updateDots();
+
+    setTimeout(() => {
+      if (currentIndex >= totalOriginal * 2) {
+        currentIndex = totalOriginal;
+        safeTrack.style.transition = 'none';
+        safeTrack.style.transform = `translateX(-${currentIndex * getSlideStep()}px)`;
+      } else if (currentIndex < totalOriginal) {
+        currentIndex = totalOriginal * 2 - perView;
+        safeTrack.style.transition = 'none';
+        safeTrack.style.transform = `translateX(-${currentIndex * getSlideStep()}px)`;
+      }
+      updateDots();
+      isTransitioning = false;
+    }, 400);
+  }
+
+  function recalc() {
+    perView = getPerView();
+
+    allSlides.forEach(slide => {
+      const gap = 20;
+      slide.style.flex = `0 0 calc((100% - ${gap * (perView - 1)}px) / ${perView})`;
+      slide.style.marginRight = `${gap}px`;
+    });
+
+    safeTrack.style.transition = 'none';
+    safeTrack.style.transform = `translateX(-${currentIndex * getSlideStep()}px)`;
+    renderDots();
+  }
+
+  nextBtn?.addEventListener('click', () => goToSlide(currentIndex + 1));
+  prevBtn?.addEventListener('click', () => goToSlide(currentIndex - 1));
+
+  window.addEventListener('resize', () => {
+    requestAnimationFrame(recalc);
+  });
+
+  recalc();
+
+  let touchStartX = 0;
+
+  safeViewport.addEventListener('touchstart', (e) => {
+    touchStartX = e.touches[0].clientX;
+  });
+
+  safeViewport.addEventListener('touchend', (e) => {
+    const touchEndX = e.changedTouches[0].clientX;
+    const diff = touchStartX - touchEndX;
+
+    if (Math.abs(diff) > 50) {
+      if (diff > 0) {
+        goToSlide(currentIndex + 1);
+      } else {
+        goToSlide(currentIndex - 1);
+      }
+    }
+  });
+}
+</script>

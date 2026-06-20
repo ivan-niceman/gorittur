@@ -52,14 +52,13 @@
   --font-title: 'Akrobat', sans-serif;
   --font-body: 'Onest', sans-serif;
   --text-color: #0C4469;
-  /* --text-color: #022336; */
   --light-blue-color: #3392FF;
   --orange-color: #FF6A01;
   --yellow-color: #FFB400;
   --body-bg: #FDFDFD;
 
   --container-width: 1200px;
-  --container-padding: 0 30px;
+  --container-padding: 30px;
 
   --title-font-size: clamp(24px, 3vw, 32px);
   --section-pt: 64px;
@@ -67,7 +66,7 @@
 
 @media (max-width: 425px) {
   :root {
-    --container-padding: 0 15px;
+    --container-padding: 15px;
     --section-pt: 40px;
   }
 }
@@ -77,10 +76,17 @@ html {
 }
 
 body {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
   font-family: var(--font-body);
   font-weight: 400;
   background-color: var(--body-bg);
   color: var(--text-color);
+}
+
+main {
+  flex: 1;
 }
 
 h1,
@@ -103,5 +109,5 @@ a {
 .container {
   max-width: var(--container-width);
   margin: 0 auto;
-  padding: var(--container-padding);
+  padding-inline: var(--container-padding);
 }

@@ -1,0 +1,142 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+
+const allPosts = await getCollection('blog');
+const posts = allPosts.sort((a, b) => b.data.id - a.data.id);
+
+function getExcerpt(rawBody: string, maxLength = 130): string {
+  const plainText = rawBody
+    .replace(/^#+\s+.*$/gm, '')               // убираем заголовки ## Заголовок
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1') // [текст](ссылка) → текст
+    .replace(/[*_`>#]/g, '')                  // убираем только markdown-символы
+    .replace(/\s+/g, ' ')
+    .trim();
+
+  if (plainText.length <= maxLength) return plainText;
+  return plainText.slice(0, maxLength).trimEnd() + '…';
+}
+---
+
+<Layout title="Блог о путешествиях — Горячая путёвочка" description="Полезные статьи о популярных направлениях, курортах и советы путешественникам от туристического агентства Горячая путёвочка в Великом Новгороде.">
+  <Header />
+  <main>
+    <section class="blog">
+      <div class="blog__container container">
+        <h1 class="blog__title">Полезный блог о путешествиях</h1>
+
+        <div class="blog__grid">
+          {posts.map(post => (
+            <div class="post-card">
+              <img src={post.data.image} alt={post.data.title} class="post-card__img" loading="lazy" />
+              <div class="post-card__content">
+                <h2 class="post-card__title">{post.data.title}</h2>
+                <p class="post-card__excerpt">{getExcerpt(post.body ?? '')}</p>
+                <a href={`/blog/${post.id}`} class="post-card__link">Читать статью</a>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .blog {
+    padding-top: 100px;
+  }
+
+  .blog .blog__container {
+    padding-top: var(--section-pt);
+  }
+
+  .blog__title {
+    margin-bottom: 32px;
+  }
+
+  .blog__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .post-card {
+    border-radius: 16px;
+    box-shadow: 0 2px 16px rgba(0, 0, 0, 0.15);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+  }
+
+  .post-card__img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+
+  .post-card__content {
+    padding: 15px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+  }
+
+  .post-card__title {
+    font-family: var(--font-body);
+    font-size: 18px;
+    line-height: 1.3;
+  }
+
+  .post-card__excerpt {
+    font-size: 14px;
+    line-height: 1.5;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .post-card__link {
+    font-size: 14px;
+    font-weight: 500;
+    width: fit-content;
+    margin-top: auto;
+    transition: color 0.3s;
+  }
+
+  .post-card__link:after {
+    content: '→';
+    display: inline-block;
+    transform: translateX(10px);
+    transition: transform 0.3s;
+  }
+
+  .post-card__link:hover {
+    color: var(--orange-color);
+  }
+  .post-card__link:hover:after {
+    transform: translateX(15px);
+  }
+
+  @media (max-width: 1024px) {
+    .blog__grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .blog {
+      padding: 40px 0 60px;
+    }
+
+    .blog__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

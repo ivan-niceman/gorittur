@@ -32,7 +32,6 @@ import NavLinks from './NavLinks.astro';
       class="header__burger"
       aria-label="Открыть меню"
       aria-expanded="false"
-      aria-controls="mobile-drawer"
     >
       <span></span>
       <span></span>
@@ -43,7 +42,7 @@ import NavLinks from './NavLinks.astro';
 </header>
 
 <!-- Drawer -->
-<div id="mobile-drawer" class="drawer" aria-hidden="true" role="dialog" aria-label="Мобильное меню">
+<div class="drawer" aria-hidden="true" role="dialog" aria-label="Мобильное меню">
   <div class="drawer__overlay"></div>
   <div class="drawer__panel">
 
@@ -318,7 +317,7 @@ import NavLinks from './NavLinks.astro';
   drawerClose?.addEventListener('click', closeDrawer);
   drawerOverlay?.addEventListener('click', closeDrawer);
 
-  drawer?.querySelectorAll('a[href^="#"]').forEach(link => {
+  drawer?.querySelectorAll('a').forEach(link => {
     link.addEventListener('click', closeDrawer);
   });
 

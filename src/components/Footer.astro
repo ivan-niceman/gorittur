@@ -4,7 +4,7 @@ import NavLinks from './NavLinks.astro';
 const currentYear = new Date().getFullYear();
 ---
 
-<footer class="footer">
+<footer class="footer" id="footer">
   <div class="footer__container container">
 
     <div class="footer__top">
@@ -16,6 +16,10 @@ const currentYear = new Date().getFullYear();
         </a>
         <p class="footer__description">
           Создаём путешествия, в которые хочется возвращаться
+        </p>
+        <p class="footer__info">
+          ИНН 530702023756<br>
+          ОГРН 310532104200035
         </p>
 
         <div class="footer__socials">
@@ -43,22 +47,24 @@ const currentYear = new Date().getFullYear();
 
         <ul class="footer__contacts-list" role="list">
           <li class="footer__contacts-item address">
-              <div>
+              <a href="https://yandex.com/maps/-/CTAuuXjW" target="_blank" rel="noopener noreferrer">
                 <img src="/images/icons/location.svg" alt="иконка" aria-hidden="true" />
                 <address>
                     Офис на ул. Кочетова, д.8
                 </address>
-              </div>
+              </a>
             <div>
               <img src="/images/icons/phone.svg" alt="иконка" aria-hidden="true" />
               <a href="tel:+78162670107">+7 (8162) 67-01-07</a>
             </div>
           </li>
           <li class="footer__contacts-item">
-            <img src="/images/icons/location.svg" alt="иконка" aria-hidden="true" />
-            <address>
-                Офис на ул. Большой Московской, д.61, к.1
-            </address>
+            <a href="https://yandex.com/maps/-/CTAu5FiW" target="_blank" rel="noopener noreferrer">
+              <img src="/images/icons/location.svg" alt="иконка" aria-hidden="true" />
+              <address>
+                  Офис на ул. Большой Московской, д.61, к.1
+              </address>
+            </a>
           </li>
           <li class="footer__contacts-item">
             <img src="/images/icons/phone.svg" alt="иконка" aria-hidden="true" />
@@ -76,7 +82,7 @@ const currentYear = new Date().getFullYear();
     <!-- Нижняя строка -->
     <div class="footer__bottom">
       <p class="footer__copyright">
-        © {currentYear} Горячая Путёвочка. Все права защищены.
+        © 2006 - {currentYear} Горячая Путёвочка. Все права защищены.
       </p>
       <a href="/privacy" class="footer__legal-link" target="_blank" rel="noopener noreferrer">Политика конфиденциальности</a>
     </div>
@@ -89,6 +95,7 @@ const currentYear = new Date().getFullYear();
     background: #03263d;
     color: #fff;
     padding: 56px 0 24px;
+    margin-top: var(--section-pt);
   }
 
   .footer__top {
@@ -118,6 +125,11 @@ const currentYear = new Date().getFullYear();
     color: rgba(255, 255, 255, 0.6);
     line-height: 1.6;
     max-width: 280px;
+  }
+
+  .footer__info {
+    font-size: 10px;
+    color: rgba(255, 255, 255, 0.6);
   }
 
   .footer__socials {
@@ -175,6 +187,10 @@ const currentYear = new Date().getFullYear();
     font-size: 14px;
     color: rgba(255, 255, 255, 0.75);
     line-height: 1.5;
+  }
+  .footer__contacts-item a {
+    display: flex;
+    gap: 10px;
   }
 
   .footer__contacts-item.address {
@@ -234,9 +250,24 @@ const currentYear = new Date().getFullYear();
     }
 
     .footer__top {
-      grid-template-columns: 1fr;
       gap: 32px;
     }
+
+    .footer__brand,
+    .footer__nav,
+    .footer__contacts {
+      align-items: center;
+      width: 100%;
+    }
+
+    .footer__description,
+    .footer__info {
+      text-align: center;
+    }
+
+  :global(.nav-list--footer li:nth-of-type(2n) a) {
+    margin-left: auto;
+  }
 
     .footer__bottom {
       flex-direction: column;
