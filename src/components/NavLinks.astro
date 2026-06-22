@@ -12,7 +12,7 @@ const navLinks = [
   { label: 'Как забронировать', href: '/#how-to-book' },
   { label: 'Отзывы', href: '/#reviews' },
   { label: 'Блог', href: '/blog' },
-  { label: 'Контакты', href: '/#footer' },
+  { label: 'Контакты', href: '/#contacts' },
 ];
 ---
 
@@ -39,8 +39,7 @@ const navLinks = [
 
   .nav-list--footer {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 20px 10px;
+    gap: 10px;
   }
 
   .nav-list__link {
@@ -64,5 +63,13 @@ const navLinks = [
    /* Общие стили для всех вариантов */
   .nav-list__link:hover {
     color: var(--orange-color);
+  }
+
+  @media(max-width: 960px) {
+    .nav-list--footer {
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      max-width: 300px;
+    }
   }
 </style>

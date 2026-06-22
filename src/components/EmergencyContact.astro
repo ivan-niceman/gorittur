@@ -1,0 +1,72 @@
+<a href="tel:+79506819897" class="emergency-contact">
+    <p class="emergency-contact__text">
+      Круглосуточная поддержка туристов в экстренной ситуации
+    </p>
+    <p class="emergency-contact__phone">
+      +7 (950) 681-98-97
+    </p>
+</a>
+
+<style>
+  .emergency-contact {
+    position: fixed;
+    bottom: 96px;
+    right: 32px;
+    padding: 10px;
+    text-align: center;
+    z-index: 140;
+    width: 250px;
+    border-radius: 20px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+    background-color: rgba(255, 255, 255, .7);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px);
+    transition: background-color .4s, opacity 0.4s ease, transform 0.4s ease, visibility 0.4s;
+  }
+
+  .emergency-contact:hover {
+    background-color: rgba(255, 255, 255);
+  }
+
+  .emergency-contact.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .emergency-contact__text {
+    font-size: 12px;
+    margin-bottom: 10px;
+}
+
+  .emergency-contact__phone {
+    color: var(--orange-color);
+  }
+
+  @media (max-width: 640px) {
+    .emergency-contact {
+      right: 16px;
+      bottom: 84px;
+      width: calc(100% - 32px);
+      max-width: 280px;
+    }
+  }
+</style>
+
+<script>
+  const widget = document.querySelector<HTMLElement>('.emergency-contact');
+
+  function showWidget() {
+    widget?.classList.add('is-visible');
+  }
+
+  // Показываем через 1 секунду после полной загрузки страницы
+  if (document.readyState === 'complete') {
+    setTimeout(showWidget, 1000);
+  } else {
+    window.addEventListener('load', () => {
+      setTimeout(showWidget, 1000);
+    });
+  }
+</script>

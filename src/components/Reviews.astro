@@ -29,20 +29,6 @@ const reviews: Review[] = [
     date: '28 марта 2024',
     video: '/videos/feedback/feedback-1.mp4',
   },
-  {
-    name: 'Семья Ивановых, Египет',
-    rating: 5,
-    text: 'Очень понравилось! Обязательно обратимся ещё раз.',
-    date: '15 февраля 2024',
-    video: '/videos/feedback/feedback-2.mp4',
-  },
-  {
-    name: 'Ольга, Мальдивы',
-    rating: 5,
-    text: 'Лучший отдых в моей жизни, спасибо команде!',
-    date: '2 февраля 2024',
-    video: '/videos/feedback/feedback-1.mp4',
-  },
 ];
 ---
 
@@ -214,7 +200,7 @@ const reviews: Review[] = [
   }
 
   .review-card__content {
-    padding: 0 16px;
+    padding: 0 16px 7px;
     display: flex;
     flex-direction: column;
     gap: 6px;
@@ -377,16 +363,10 @@ const reviews: Review[] = [
   }
 
   /* ===== АДАПТИВ ===== */
-  /* @media (max-width: 1024px) {
-    .review-card {
-      flex: 0 0 calc((100% - 20px) / 2);
-    }
-  } */
-
   @media (max-width: 640px) {
     .review-card {
-      /* flex: 0 0 100%; */
       flex-direction: column;
+      gap: 10px;
     }
 
     .review-card__media {
@@ -534,11 +514,11 @@ function updateDots() {
 
     setTimeout(() => {
       if (currentIndex >= totalOriginal * 2) {
-        currentIndex = totalOriginal;
+        currentIndex -= totalOriginal;
         safeTrack.style.transition = 'none';
         safeTrack.style.transform = `translateX(-${currentIndex * getSlideStep()}px)`;
       } else if (currentIndex < totalOriginal) {
-        currentIndex = totalOriginal * 2 - perView;
+        currentIndex += totalOriginal;
         safeTrack.style.transition = 'none';
         safeTrack.style.transform = `translateX(-${currentIndex * getSlideStep()}px)`;
       }

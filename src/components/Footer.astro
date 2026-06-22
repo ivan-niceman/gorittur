@@ -10,69 +10,89 @@ const currentYear = new Date().getFullYear();
     <div class="footer__top">
 
       <!-- Логотип и описание -->
-      <div class="footer__brand">
-        <a href="/" class="footer__logo" aria-label="Горячая путёвочка — главная">
-          <img src="/images/logo-white.svg" alt="Горячая путёвочка" />
-        </a>
-        <p class="footer__description">
-          Создаём путешествия, в которые хочется возвращаться
-        </p>
-        <p class="footer__info">
-          ИНН 530702023756<br>
-          ОГРН 310532104200035
-        </p>
-
-        <div class="footer__socials">
-          <a href="https://max.ru/goritputevka8" class="footer__social" target="_blank" rel="noopener noreferrer" aria-label="Max">
-            <img src="/images/icons/max.svg" alt="Max" aria-hidden="true" />
+        <div class="footer__brand">
+          <a href="/" class="footer__logo" aria-label="Горячая путёвочка — главная">
+            <img src="/images/logo-white.svg" alt="Горячая путёвочка" />
           </a>
-          <a href="https://t.me/goritputevka" class="footer__social" target="_blank" rel="noopener noreferrer" aria-label="Telegram">
-            <img src="/images/icons/tg.svg" alt="Telegram" aria-hidden="true" />
-          </a>
-          <a href="https://vk.ru/goritputevka8" class="footer__social" target="_blank" rel="noopener noreferrer" aria-label="ВКонтакте">
-            <img src="/images/icons/vk.svg" alt="ВКонтакте" aria-hidden="true" />
-          </a>
+          <p class="footer__description">
+            Создаём путешествия, в которые хочется возвращаться
+          </p>
+          <p class="footer__info">
+            ИНН 530702023756<br>
+            ОГРН 310532104200035
+          </p>
+  
+          <div class="footer__socials">
+            <a href="https://max.ru/goritputevka8" class="footer__social" target="_blank" rel="noopener noreferrer" aria-label="Max">
+              <img src="/images/icons/max.svg" alt="Max" aria-hidden="true" />
+            </a>
+            <a href="https://t.me/goritputevka" class="footer__social" target="_blank" rel="noopener noreferrer" aria-label="Telegram">
+              <img src="/images/icons/tg.svg" alt="Telegram" aria-hidden="true" />
+            </a>
+            <a href="https://vk.ru/goritputevka8" class="footer__social" target="_blank" rel="noopener noreferrer" aria-label="ВКонтакте">
+              <img src="/images/icons/vk.svg" alt="ВКонтакте" aria-hidden="true" />
+            </a>
+          </div>
         </div>
-      </div>
-
-      <!-- Навигация -->
-      <nav class="footer__nav" aria-label="Навигация по сайту">
-        <strong class="footer__nav-title">Меню</strong>
-        <NavLinks variant="footer" />
-      </nav>
+  
+        <!-- Навигация -->
+        <nav class="footer__nav" aria-label="Навигация по сайту">
+          <strong class="footer__nav-title">Меню</strong>
+          <NavLinks variant="footer" />
+        </nav>
 
       <!-- Контакты -->
-      <div class="footer__contacts">
+      <div class="footer__contacts" id="contacts">
         <strong class="footer__contacts-title">Свяжитесь с нами</strong>
 
         <ul class="footer__contacts-list" role="list">
-          <li class="footer__contacts-item address">
+          <li class="footer__contacts-item">
               <a href="https://yandex.com/maps/-/CTAuuXjW" target="_blank" rel="noopener noreferrer">
                 <img src="/images/icons/location.svg" alt="иконка" aria-hidden="true" />
                 <address>
                     Офис на ул. Кочетова, д.8
                 </address>
               </a>
-            <div>
+            <div class="footer__phone">
               <img src="/images/icons/phone.svg" alt="иконка" aria-hidden="true" />
-              <a href="tel:+78162670107">+7 (8162) 67-01-07</a>
+              <a href="tel:+78162555508">+7 (8162) 55-55-08</a>
+            </div>
+            <div class="footer__phone">
+              <img src="/images/icons/phone.svg" alt="иконка" aria-hidden="true" />
+              <a href="tel:+79602084035">+7 (960) 208-40-35</a>
+            </div>
+            <div class="footer__time">
+              <img src="/images/icons/clock.svg" alt="иконка" aria-hidden="true" />
+              <span>Режим работы:<br>
+                Пн-Пт с 11:00 до 20:00<br>
+                Сб с 11:00 до 17:00<br>
+                Вс выходной
+              </span>
             </div>
           </li>
           <li class="footer__contacts-item">
             <a href="https://yandex.com/maps/-/CTAu5FiW" target="_blank" rel="noopener noreferrer">
               <img src="/images/icons/location.svg" alt="иконка" aria-hidden="true" />
               <address>
-                  Офис на ул. Большой Московской, д.61, к.1
+                  Офис на ул. Большой Московской,<br>д.61, к.1
               </address>
             </a>
-          </li>
-          <li class="footer__contacts-item">
-            <img src="/images/icons/phone.svg" alt="иконка" aria-hidden="true" />
-            <a href="tel:+78162670107">+7 (8162) 67-01-07</a>
-          </li>
-          <li class="footer__contacts-item">
-            <img src="/images/icons/clock.svg" alt="" aria-hidden="true" />
-            <span>Ежедневно с 10:00 до 20:00</span>
+            <div class="footer__phone">
+              <img src="/images/icons/phone.svg" alt="иконка" aria-hidden="true" />
+              <a href="tel:+78162555503">+7 (8162) 55-55-03</a>
+            </div>
+            <div class="footer__phone">
+              <img src="/images/icons/phone.svg" alt="иконка" aria-hidden="true" />
+              <a href="tel:+79524865503">+7 (952) 486-55-03</a>
+            </div>
+            <div class="footer__time">
+              <img src="/images/icons/clock.svg" alt="иконка" aria-hidden="true" />
+              <span>Режим работы:<br>
+                Пн-Пт с 11:00 до 20:00<br>
+                Сб с 11:00 до 17:00<br>
+                Вс с 11:00 до 16:00
+              </span>
+            </div>
           </li>
         </ul>
       </div>
@@ -86,7 +106,7 @@ const currentYear = new Date().getFullYear();
       </p>
       <a href="/privacy" class="footer__legal-link" target="_blank" rel="noopener noreferrer">Политика конфиденциальности</a>
     </div>
-
+    <a href="https://nice-dev.ru/" class="nice-dev" target="_blank" rel="noopener noreferrer" aria-label="nice-dev.ru">© Nice Dev Web-Studio 2020 - {currentYear}</a>
   </div>
 </footer>
 
@@ -100,16 +120,15 @@ const currentYear = new Date().getFullYear();
 
   .footer__top {
     display: flex;
-    flex-wrap: wrap;
     justify-content: space-between;
-    gap: 40px 20px;
+    gap: 20px;
   }
 
   /* Бренд */
   .footer__brand {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 15px;
   }
 
   .footer__logo {
@@ -154,9 +173,9 @@ const currentYear = new Date().getFullYear();
 
   /* Навигация */
   .footer__nav {
-    display: flex;
-    flex-direction: column;
+    display: grid;
     gap: 16px;
+    height: fit-content;
   }
 
   .footer__nav-title,
@@ -176,26 +195,26 @@ const currentYear = new Date().getFullYear();
 
   .footer__contacts-list {
     display: flex;
-    flex-direction: column;
-    gap: 14px;
+    gap: 20px 10px;
   }
 
   .footer__contacts-item {
     display: flex;
+    flex-direction: column;
     align-items: flex-start;
     gap: 10px;
     font-size: 14px;
     color: rgba(255, 255, 255, 0.75);
     line-height: 1.5;
   }
-  .footer__contacts-item a {
+
+  .footer__phone,
+  .footer__time {
     display: flex;
     gap: 10px;
   }
 
-  .footer__contacts-item.address {
-    flex-direction: column;
-  }
+  .footer__contacts-item a,
   .footer__contacts-item.address div {
     display: flex;
     gap: 10px;
@@ -228,29 +247,65 @@ const currentYear = new Date().getFullYear();
     flex-wrap: wrap;
   }
 
-  .footer__copyright {
-    font-size: 13px;
+  .footer__copyright,
+  .footer__legal-link,
+  .nice-dev {
+    font-size: 12px;
     color: rgba(255, 255, 255, 0.5);
   }
 
-  .footer__legal-link {
-    font-size: 13px;
-    color: rgba(255, 255, 255, 0.5);
-    text-decoration: none;
+  .footer__legal-link,
+  .nice-dev {
     transition: color 0.2s;
   }
 
-  .footer__legal-link:hover {
-    color: #fff;
+  .footer__legal-link:hover,
+  .nice-dev:hover {
+    color: rgba(255, 255, 255);
+  }
+  .nice-dev {
+    display: block;
+    margin: 30px auto 0;
+    width: fit-content;
+    animation: color 3s infinite;
+  }
+
+  @keyframes color {
+    0% {
+      color: rgba(255, 255, 255, 0.5);
+    }
+    50% {
+      color: rgba(255, 255, 255);
+    }
+    100% {
+      color: rgba(255, 255, 255, 0.5);
+    }
+  }
+
+  @media (max-width: 960px) {
+    .footer__top {
+      flex-wrap: wrap;
+      justify-content: space-evenly;
+    }
+
+    .footer__nav-title,
+    .footer__contacts-title {
+      text-align: center;
+    }
+
+    .footer__contacts {
+      flex-grow: 1;
+      align-items: center;
+    }
+
+    .footer__contacts-list {
+      justify-content: space-around;
+    }
   }
 
   @media (max-width: 640px) {
     .footer {
       padding: 40px 0 20px;
-    }
-
-    .footer__top {
-      gap: 32px;
     }
 
     .footer__brand,
@@ -259,19 +314,25 @@ const currentYear = new Date().getFullYear();
       align-items: center;
       width: 100%;
     }
+    .footer__nav {
+      justify-content: center;
+    }
 
     .footer__description,
     .footer__info {
       text-align: center;
     }
 
-  :global(.nav-list--footer li:nth-of-type(2n) a) {
-    margin-left: auto;
-  }
+    :global(.nav-list--footer li:nth-of-type(2n) a) {
+      margin-left: auto;
+    }
+
+    .footer__contacts-list {
+      flex-direction: column;
+    }
 
     .footer__bottom {
       flex-direction: column;
-      align-items: flex-start;
       gap: 12px;
     }
   }

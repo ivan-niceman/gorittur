@@ -147,30 +147,8 @@ const reasons: Reasons[] = [
 
   /* ===== АДАПТИВ ===== */
   @media (max-width: 1024px) {
-    .directions__grid {
-      grid-template-columns: repeat(3, 1fr);
-    }
-
-    .directions__grid .direction-card:nth-child(n+4) {
-      display: none;
-    }
-
     .trust__grid {
       grid-template-columns: repeat(2, 1fr);
-    }
-  }
-
-  @media (max-width: 768px) {
-    .directions__grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
-
-    .directions__grid .direction-card:nth-child(n+4) {
-      display: none;
-    }
-
-    .directions__grid .direction-card:nth-child(3) {
-      display: none;
     }
   }
 
@@ -180,17 +158,18 @@ const reasons: Reasons[] = [
       align-items: flex-start;
     }
 
-    .directions__grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
-
-    .directions__grid .direction-card {
-      display: block;
-    }
-
     .trust__grid {
       grid-template-columns: 1fr;
       gap: 24px;
+    }
+
+    .trust__item {
+      gap: 10px;
+    }
+
+    .trust__icon {
+      width: 25px;
+      height: 25px;
     }
   }
 </style>
