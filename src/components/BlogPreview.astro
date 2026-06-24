@@ -10,7 +10,7 @@ const { limit = 4 } = Astro.props;
 const allPosts = await getCollection('blog');
 
 const posts = allPosts
-  .sort((a, b) => b.data.id - a.data.id)
+  .sort((a, b) => b.data.order - a.data.order)
   .slice(0, limit);
 
 function getExcerpt(rawBody: string, maxLength = 130): string {
@@ -34,9 +34,6 @@ function getExcerpt(rawBody: string, maxLength = 130): string {
       <span></span>
       <a href="/blog" class="blog-preview__all-link">
         Все статьи
-        <!-- <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-          <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg> -->
       </a>
     </div>
 

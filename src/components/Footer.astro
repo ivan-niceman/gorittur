@@ -24,13 +24,13 @@ const currentYear = new Date().getFullYear();
   
           <div class="footer__socials">
             <a href="https://max.ru/goritputevka8" class="footer__social" target="_blank" rel="noopener noreferrer" aria-label="Max">
-              <img src="/images/icons/max.svg" alt="Max" aria-hidden="true" />
+              <img src="/images/icons/max.svg" alt="Max" />
             </a>
             <a href="https://t.me/goritputevka" class="footer__social" target="_blank" rel="noopener noreferrer" aria-label="Telegram">
-              <img src="/images/icons/tg.svg" alt="Telegram" aria-hidden="true" />
+              <img src="/images/icons/tg.svg" alt="Telegram" />
             </a>
             <a href="https://vk.ru/goritputevka8" class="footer__social" target="_blank" rel="noopener noreferrer" aria-label="ВКонтакте">
-              <img src="/images/icons/vk.svg" alt="ВКонтакте" aria-hidden="true" />
+              <img src="/images/icons/vk.svg" alt="ВКонтакте" />
             </a>
           </div>
         </div>
@@ -48,21 +48,21 @@ const currentYear = new Date().getFullYear();
         <ul class="footer__contacts-list" role="list">
           <li class="footer__contacts-item">
               <a href="https://yandex.com/maps/-/CTAuuXjW" target="_blank" rel="noopener noreferrer">
-                <img src="/images/icons/location.svg" alt="иконка" aria-hidden="true" />
+                <img src="/images/icons/location.svg" alt="" aria-hidden="true" />
                 <address>
                     Офис на ул. Кочетова, д.8
                 </address>
               </a>
             <div class="footer__phone">
-              <img src="/images/icons/phone.svg" alt="иконка" aria-hidden="true" />
+              <img src="/images/icons/phone.svg" alt="" aria-hidden="true" />
               <a href="tel:+78162555508">+7 (8162) 55-55-08</a>
             </div>
             <div class="footer__phone">
-              <img src="/images/icons/phone.svg" alt="иконка" aria-hidden="true" />
+              <img src="/images/icons/phone.svg" alt="" aria-hidden="true" />
               <a href="tel:+79602084035">+7 (960) 208-40-35</a>
             </div>
             <div class="footer__time">
-              <img src="/images/icons/clock.svg" alt="иконка" aria-hidden="true" />
+              <img src="/images/icons/clock.svg" alt="" aria-hidden="true" />
               <span>Режим работы:<br>
                 Пн-Пт с 11:00 до 20:00<br>
                 Сб с 11:00 до 17:00<br>
@@ -72,21 +72,21 @@ const currentYear = new Date().getFullYear();
           </li>
           <li class="footer__contacts-item">
             <a href="https://yandex.com/maps/-/CTAu5FiW" target="_blank" rel="noopener noreferrer">
-              <img src="/images/icons/location.svg" alt="иконка" aria-hidden="true" />
+              <img src="/images/icons/location.svg" alt="" aria-hidden="true" />
               <address>
                   Офис на ул. Большой Московской,<br>д.61, к.1
               </address>
             </a>
             <div class="footer__phone">
-              <img src="/images/icons/phone.svg" alt="иконка" aria-hidden="true" />
+              <img src="/images/icons/phone.svg" alt="" aria-hidden="true" />
               <a href="tel:+78162555503">+7 (8162) 55-55-03</a>
             </div>
             <div class="footer__phone">
-              <img src="/images/icons/phone.svg" alt="иконка" aria-hidden="true" />
+              <img src="/images/icons/phone.svg" alt="" aria-hidden="true" />
               <a href="tel:+79524865503">+7 (952) 486-55-03</a>
             </div>
             <div class="footer__time">
-              <img src="/images/icons/clock.svg" alt="иконка" aria-hidden="true" />
+              <img src="/images/icons/clock.svg" alt="" aria-hidden="true" />
               <span>Режим работы:<br>
                 Пн-Пт с 11:00 до 20:00<br>
                 Сб с 11:00 до 17:00<br>
@@ -201,11 +201,10 @@ const currentYear = new Date().getFullYear();
   .footer__contacts-item {
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
     gap: 10px;
     font-size: 14px;
     color: rgba(255, 255, 255, 0.75);
-    line-height: 1.5;
+    line-height: 1.3;
   }
 
   .footer__phone,
@@ -218,6 +217,10 @@ const currentYear = new Date().getFullYear();
   .footer__contacts-item.address div {
     display: flex;
     gap: 10px;
+  }
+
+  .footer__contacts-item a {
+    flex: 1;
   }
 
   .footer__contacts-item img {
@@ -299,6 +302,7 @@ const currentYear = new Date().getFullYear();
     }
 
     .footer__contacts-list {
+      width: 100%;
       justify-content: space-around;
     }
   }
@@ -328,6 +332,7 @@ const currentYear = new Date().getFullYear();
     }
 
     .footer__contacts-list {
+      width: auto;
       flex-direction: column;
     }
 

@@ -1,5 +1,6 @@
 ---
 import NavLinks from './NavLinks.astro';
+import EmergencyContact from '../components/EmergencyContact.astro';
 ---
 
 <header class="header">
@@ -14,18 +15,19 @@ import NavLinks from './NavLinks.astro';
     </nav>
 
     <div class="header__socials">
-      <a href="tel:+78162555503" class="header__social" target="_blank" rel="noopener noreferrer" aria-label="+78162555503">
-        <img src="/images/icons/phone.svg" alt="+78162555503" width="36" height="36" aria-hidden="true" />
+      <a href="tel:+78162555503" class="social" target="_blank" rel="noopener noreferrer" aria-label="+78162555503">
+        <img src="/images/icons/phone.svg" alt="телефон" width="36" height="36" />
       </a>
-      <a href="https://max.ru/goritputevka8" class="header__social" target="_blank" rel="noopener noreferrer" aria-label="Max">
-        <img src="/images/icons/max.svg" alt="Max" width="36" height="36" aria-hidden="true" />
+      <a href="https://max.ru/goritputevka8" class="social" target="_blank" rel="noopener noreferrer" aria-label="Max">
+        <img src="/images/icons/max.svg" alt="Max" width="36" height="36" />
       </a>
-      <a href="https://t.me/goritputevka" class="header__social" target="_blank" rel="noopener noreferrer" aria-label="Telegram">
-        <img src="/images/icons/tg.svg" alt="Telegram" width="36" height="36" aria-hidden="true" />
+      <a href="https://t.me/goritputevka" class="social" target="_blank" rel="noopener noreferrer" aria-label="Telegram">
+        <img src="/images/icons/tg.svg" alt="Telegram" width="36" height="36" />
       </a>
-      <a href="https://vk.ru/goritputevka8" class="header__social" target="_blank" rel="noopener noreferrer" aria-label="ВКонтакте">
-        <img src="/images/icons/vk.svg" alt="ВКонтакте" width="36" height="36" aria-hidden="true" />
+      <a href="https://vk.ru/goritputevka8" class="social" target="_blank" rel="noopener noreferrer" aria-label="ВКонтакте">
+        <img src="/images/icons/vk.svg" alt="ВКонтакте" width="36" height="36" />
       </a>
+      <EmergencyContact/>
     </div>
 
     <button
@@ -56,26 +58,27 @@ import NavLinks from './NavLinks.astro';
     </nav>
 
     <div class="drawer__socials">
-      <a href="tel:+78162555503" class="header__social" target="_blank" rel="noopener noreferrer" aria-label="+78162555503">
-        <img src="/images/icons/phone.svg" alt="+78162555503" width="36" height="36" aria-hidden="true" />
+      <EmergencyContact/>
+      <a href="tel:+78162555503" class="social" target="_blank" rel="noopener noreferrer" aria-label="+78162555503">
+        <img src="/images/icons/phone.svg" alt="телефон" width="36" height="36" />
       </a>
-      <a href="https://max.ru/goritputevka8" class="header__social" target="_blank" rel="noopener noreferrer" aria-label="Max">
-        <img src="/images/icons/max.svg" alt="Max" width="36" height="36" aria-hidden="true" />
+      <a href="https://max.ru/goritputevka8" class="social" target="_blank" rel="noopener noreferrer" aria-label="Max">
+        <img src="/images/icons/max.svg" alt="Max" width="36" height="36" />
       </a>
-      <a href="https://t.me/goritputevka" class="header__social" target="_blank" rel="noopener noreferrer" aria-label="Telegram">
-        <img src="/images/icons/tg.svg" alt="Telegram" width="36" height="36" aria-hidden="true" />
+      <a href="https://t.me/goritputevka" class="social" target="_blank" rel="noopener noreferrer" aria-label="Telegram">
+        <img src="/images/icons/tg.svg" alt="Telegram" width="36" height="36" />
       </a>
-      <a href="https://vk.ru/goritputevka8" class="header__social" target="_blank" rel="noopener noreferrer" aria-label="ВКонтакте">
-        <img src="/images/icons/vk.svg" alt="ВКонтакте" width="36" height="36" aria-hidden="true" />
+      <a href="https://vk.ru/goritputevka8" class="social" target="_blank" rel="noopener noreferrer" aria-label="ВКонтакте">
+        <img src="/images/icons/vk.svg" alt="ВКонтакте" width="36" height="36" />
       </a>
-      
+
     </div>
 
   </div>
 </div>
 
 <style>
-  /* ===== HEADER ===== */
+  /*  HEADER  */
   .header {
     position: absolute;
     top: 0;
@@ -101,13 +104,15 @@ import NavLinks from './NavLinks.astro';
   }
 
   .header__socials {
+    position: relative;
     display: flex;
     align-items: center;
     gap: 8px;
     flex-shrink: 0;
   }
 
-  .header__social {
+  .header .social,
+  .drawer .social {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -117,7 +122,8 @@ import NavLinks from './NavLinks.astro';
     transition: transform 0.2s;
   }
 
-  .header__social:hover {
+  .header .social:hover,
+  .drawer .social:hover {
     transform: translateY(-2px);
   }
 
@@ -139,9 +145,8 @@ import NavLinks from './NavLinks.astro';
 
   .header__burger span {
     display: block;
-    height: 2px;
+    height: 3px;
     background: var(--text-color);
-    border-radius: 2px;
     transition: transform 0.3s, opacity 0.3s;
   }
 
@@ -157,12 +162,13 @@ import NavLinks from './NavLinks.astro';
     transform: translateY(-7px) rotate(-45deg);
   }
 
-  /* ===== DRAWER ===== */
+  /*  DRAWER  */
   .drawer {
     position: fixed;
     inset: 0;
     z-index: 200;
     visibility: hidden;
+    transition: visibility .3s;
   }
 
   .drawer.is-open {
@@ -229,13 +235,13 @@ import NavLinks from './NavLinks.astro';
   .drawer__close span:nth-child(2) { transform: rotate(-45deg); }
 
   .drawer__socials {
+    position: relative;
     display: flex;
     justify-content: center;
     gap: 12px;
     margin-top: auto;
   }
-
-  /* ===== АДАПТИВ ===== */
+  /*  АДАПТИВ  */
   @media (max-width: 900px) {
     .header__nav,
     .header__socials {

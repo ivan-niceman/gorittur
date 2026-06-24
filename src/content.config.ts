@@ -7,7 +7,7 @@ const blog = defineCollection({
     title: z.string(), // Название направления/статьи
     description: z.string(), // описание статьи
     image: z.string(), // Путь к фото
-    id: z.number(), // сортировка по номеру
+    order: z.number(), // сортировка по номеру
   }),
 });
 

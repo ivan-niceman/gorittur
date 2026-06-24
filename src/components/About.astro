@@ -15,16 +15,16 @@ const offices: Offices[] = [
   {
     address: 'Офис ул. Б.Московская',
     team: [
-      { name: 'Арнаутова Ксения', since: '2010', country: 'Турция', photo: '/images/team/Ksenia-Arnautova1.jpg' },
-      { name: 'Касатова Ирина', since: '2011', country: 'Куба, Турция', photo: '/images/team/Irina-Kasatova1.jpg' },
+      { name: 'Арнаутова Ксения', since: '2010', country: 'Турция', photo: '/images/team/Ksenia-Arnautova1.webp' },
+      { name: 'Касатова Ирина', since: '2011', country: 'Куба, Турция', photo: '/images/team/Irina-Kasatova1.webp' },
     ],
   },
   {
     address: 'Офис ул. Кочетова',
     team: [
-      { name: 'Пяткевич Диана', since: '2018', country: 'Куба', photo: '/images/team/Diana-Pyatkevich.jpg' },
-      { name: 'Малышева Галина', since: '2013', country: 'Шри-Ланка', photo: '/images/team/Galina-Malysheva1.jpg' },
-      { name: 'Сергеенко Наталья', since: '2014', country: 'Таиланд', photo: '/images/team/Natalia-Sergeenko.jpg' },
+      { name: 'Пяткевич Диана', since: '2018', country: 'Куба', photo: '/images/team/Diana-Pyatkevich.webp' },
+      { name: 'Малышева Галина', since: '2013', country: 'Шри-Ланка', photo: '/images/team/Galina-Malysheva1.webp' },
+      { name: 'Сергеенко Наталья', since: '2014', country: 'Таиланд', photo: '/images/team/Natalia-Sergeenko.webp' },
     ],
   },
 ];
@@ -37,7 +37,7 @@ const offices: Offices[] = [
     <div class="about__top">
 
       <div class="about__photo">
-        <img src="/images/team/owner.jpg" alt="Игорь — основатель Горячей Путёвочки" loading="lazy" />
+        <img src="/images/team/owner.webp" alt="Игорь — основатель Горячей Путёвочки" loading="lazy" width="100%" height="100%"/>
       </div>
 
       <div class="about__text">
@@ -65,7 +65,7 @@ const offices: Offices[] = [
 
         <button type="button" class="about__video-btn" data-video-trigger>
           Узнать больше обо мне
-          <img src="/images/icons/arrow-right.svg" alt="стрелка" aria-hidden="true" />
+          <img src="/images/icons/arrow-right.svg" alt="стрелка" />
         </button>
       </div>
 
@@ -84,14 +84,14 @@ const offices: Offices[] = [
       {offices.map(office => (
         <div class="team__office">
           <div class="team__office-header">
-            <img src="/images/icons/location.svg" alt="иконка локации" aria-hidden="true" />
+            <img src="/images/icons/location.svg" alt="" aria-hidden="true" />
             <h3 class="team__office-address">{office.address}</h3>
           </div>
 
           <div class="team__members">
             {office.team.map(member => (
               <div class="team__member">
-                <img src={member.photo} alt={member.name} class="team__member-photo" loading="lazy" />
+                <img src={member.photo} alt={member.name} class="team__member-photo" loading="lazy" width="120" height="120" />
                 <strong class="team__member-name">{member.name}</strong>
                 <p class="team__member-info">
                   Работает с {member.since} года.<br>
@@ -123,10 +123,10 @@ const offices: Offices[] = [
       <img src="/images/icons/close.svg" alt="" width="20" height="20" aria-hidden="true" />
     </button>
     <video 
-      src="/videos/igor-intro.mp4" 
-      class="video-modal__video" 
-      controls 
-      preload="metadata"
+      src="/videos/igor-intro.mp4"
+      class="video-modal__video"
+      controls
+      preload="none"
       playsinline>
       Ваш браузер не поддерживает видео.
     </video>
@@ -138,7 +138,7 @@ const offices: Offices[] = [
     padding-top: var(--section-pt);
   }
 
-  /* ===== ВЕРХНИЙ БЛОК ===== */
+  /*  ВЕРХНИЙ БЛОК  */
   .about__top {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -153,8 +153,8 @@ const offices: Offices[] = [
   }
 
   .about__photo img {
-    width: 100%;
-    height: 100%;
+    /* width: 100%;
+    height: 100%; */
     object-fit: cover;
   }
 
@@ -216,7 +216,7 @@ const offices: Offices[] = [
     transform: translateX(4px);
   }
 
-  /* ===== НАША КОМАНДА ===== */
+  /*  НАША КОМАНДА  */
   .team {
     margin-top: 64px;
     display: grid;
@@ -280,9 +280,6 @@ const offices: Offices[] = [
   }
 
   .team__member-photo {
-    max-width: 120px;
-    width: 100%;
-    height: 120px;
     margin-inline: auto;
     border-radius: 50%;
     object-fit: cover;
@@ -328,7 +325,7 @@ const offices: Offices[] = [
     fill: #fff;
   }
 
-  /* ===== ВИДЕО-МОДАЛКА ===== */
+  /*  ВИДЕО-МОДАЛКА  */
   .video-modal {
     position: fixed;
     inset: 0;
@@ -394,7 +391,7 @@ const offices: Offices[] = [
     cursor: pointer;
   }
 
-  /* ===== АДАПТИВ ===== */
+  /*  АДАПТИВ  */
   @media (max-width: 1024px) {
     .team {
       grid-template-columns: 1fr;

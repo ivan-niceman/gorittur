@@ -49,7 +49,7 @@ const stats: Stats[] = [
         {
           stats.map((stat, index) => (
             <div class="hero__stat">
-              <img src={stat.icon} alt="иконка" aria-hidden="true" />
+              <img src={stat.icon} alt="" aria-hidden="true" />
               <div class="hero__stat-text">
                 <strong class="hero__stat-value">{stat.value}</strong>
                 <span class="hero__stat-label">{stat.label}</span>
@@ -91,8 +91,6 @@ const stats: Stats[] = [
 
   .hero__container {
     position: relative;
-    /* padding-top: 150px;
-    padding-bottom: 50px; */
     width: 100%;
     z-index: 1;
   }
@@ -175,7 +173,7 @@ const stats: Stats[] = [
     font-size: 13px;
   }
 
-  /* ===== АДАПТИВ ===== */
+  /*  АДАПТИВ  */
   @media (max-width: 1024px) {
     .hero__stats {
       flex-wrap: wrap;

@@ -44,7 +44,7 @@ const steps: Step[] = [
         <div class="step">
             <div class="step__header">
               <span class="step__number">{step.number}</span>
-              <img src={step.icon} alt="иконка" class="step__icon" aria-hidden="true" />
+              <img src={step.icon} alt="" class="step__icon" aria-hidden="true" />
             </div>
   
             <div class="step__text">
@@ -123,7 +123,7 @@ const steps: Step[] = [
     line-height: 1.5;
   }
 
-  /* ===== АДАПТИВ ===== */
+  /*  АДАПТИВ  */
   @media (max-width: 1024px) {
     .how-we-work__steps {
       grid-template-columns: repeat(2, 1fr);

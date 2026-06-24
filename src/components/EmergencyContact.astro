@@ -9,30 +9,21 @@
 
 <style>
   .emergency-contact {
-    position: fixed;
-    bottom: 96px;
-    right: 32px;
+    position: absolute;
+    top: 130%;
+    right: 0;
+    width: 130%;
     padding: 10px;
     text-align: center;
     z-index: 140;
-    width: 250px;
     border-radius: 20px;
-    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
     background-color: rgba(255, 255, 255, .7);
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(20px);
-    transition: background-color .4s, opacity 0.4s ease, transform 0.4s ease, visibility 0.4s;
+    transition: background-color .4s;
   }
 
   .emergency-contact:hover {
     background-color: rgba(255, 255, 255);
-  }
-
-  .emergency-contact.is-visible {
-    opacity: 1;
-    visibility: visible;
-    transform: translateY(0);
   }
 
   .emergency-contact__text {
@@ -44,29 +35,10 @@
     color: var(--orange-color);
   }
 
-  @media (max-width: 640px) {
+  @media (max-width: 900px) {
     .emergency-contact {
-      right: 16px;
-      bottom: 84px;
-      width: calc(100% - 32px);
-      max-width: 280px;
+      top: -100px;
+      width: auto;
     }
   }
 </style>
-
-<script>
-  const widget = document.querySelector<HTMLElement>('.emergency-contact');
-
-  function showWidget() {
-    widget?.classList.add('is-visible');
-  }
-
-  // Показываем через 1 секунду после полной загрузки страницы
-  if (document.readyState === 'complete') {
-    setTimeout(showWidget, 1000);
-  } else {
-    window.addEventListener('load', () => {
-      setTimeout(showWidget, 1000);
-    });
-  }
-</script>

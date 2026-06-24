@@ -5,37 +5,36 @@ interface Review {
   text: string;
   date: string;
   video: string;
+  poster: string;
 }
 
 const reviews: Review[] = [
   {
-    name: 'Мария, Турция',
+    name: 'Дмитрий',
     rating: 5,
-    text: 'Спасибо вам за идеальный отдых! Всё было организовано на высшем уровне.',
-    date: '12 мая 2024',
+    text: 'Вот уже больше 15 лет мы летаем на отдых только через "Горячую Путевочку"',
+    date: 'Май 2026',
     video: '/videos/feedback/feedback-1.mp4',
+    poster: '/videos/feedback/feedback-1.webp',
   },
   {
-    name: 'Семья Смирновых, ОАЭ',
+    name: 'Семья Довлатовых',
     rating: 5,
     text: 'Отличный сервис и помощь на всех этапах. Теперь только к вам!',
-    date: '4 апреля 2024',
+    date: 'Апрель 2026',
     video: '/videos/feedback/feedback-2.mp4',
-  },
-  {
-    name: 'Алексей и Анна, Таиланд',
-    rating: 5,
-    text: 'Ребята знают своё дело. Отдых превзошёл все ожидания!',
-    date: '28 марта 2024',
-    video: '/videos/feedback/feedback-1.mp4',
+    poster: '/videos/feedback/feedback-2.webp',
   },
 ];
 ---
 
-<section class="reviews" id="reviews">
+<section class="reviews">
   <div class="reviews__container container">
+    <h2 class="reviews__title">Горящие туры из Великого Новгорода</h2>
+    <div class="tv-hot-tours tv-moduleid-9987858"></div>
+    <script type="text/javascript" src="//tourvisor.ru/module/init.js"></script>
 
-    <p class="reviews__label">Отзывы наших туристов</p>
+    <p class="reviews__label" id="reviews">Отзывы наших туристов</p>
     <h2 class="reviews__title">Нам доверяют свой отдых</h2>
 
     <div class="reviews__slider-wrapper">
@@ -56,14 +55,14 @@ const reviews: Review[] = [
                 data-video-src={review.video}
                 aria-label={`Смотреть видеоотзыв: ${review.name}`}
               >
-                <video
-                  class="review-card__video"
-                  src={review.video}
-                  preload="metadata"
-                  muted
-                  playsinline
-                  aria-hidden="true"
-                ></video>
+                <img
+                  class="review-card__poster"
+                  src={review.poster}
+                  alt={`Видеоотзыв: ${review.name}`}
+                  loading="lazy"
+                  width="300"
+                  height="200"
+                />
                 <span class="review-card__play" aria-hidden="true">
                   <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
                     <path d="M6 4l10 6-10 6V4z" fill="currentColor"/>
@@ -107,7 +106,7 @@ const reviews: Review[] = [
   <div class="video-modal__overlay" data-review-close></div>
   <div class="video-modal__content">
     <button type="button" class="video-modal__close" data-review-close aria-label="Закрыть видео">
-      <img src="/images/icons/close.svg" alt="закрыть" width="20" height="20" aria-hidden="true" />
+      <img src="/images/icons/close.svg" alt="" width="20" height="20" aria-hidden="true" />
     </button>
     <video class="video-modal__video" controls playsinline preload="none">
       Ваш браузер не поддерживает видео.
@@ -124,6 +123,7 @@ const reviews: Review[] = [
     font-size: 14px;
     font-weight: 600;
     color: var(--orange-color);
+    padding-top: var(--section-pt);
     margin-bottom: 8px;
   }
 
@@ -131,7 +131,7 @@ const reviews: Review[] = [
     margin-bottom: 32px;
   }
 
-  /* ===== СЛАЙДЕР ===== */
+  /*  СЛАЙДЕР  */
   .reviews__slider-wrapper {
     position: relative;
     display: flex;
@@ -171,7 +171,7 @@ const reviews: Review[] = [
     background: none;
   }
 
-  .review-card__video {
+  .review-card__poster {
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -223,14 +223,14 @@ const reviews: Review[] = [
 
   .review-card__text {
     font-size: 13px;
-    color: #555;
+    color: #444;
     line-height: 1.5;
     flex: 1;
   }
 
   .review-card__date {
     font-size: 12px;
-    color: #999;
+    color: #767676;
   }
 
   /* Стрелки — видны всегда */
@@ -289,7 +289,7 @@ const reviews: Review[] = [
     background-color: var(--orange-color);
   }
 
-  /* ===== ВИДЕО-МОДАЛКА ===== */
+  /*  ВИДЕО-МОДАЛКА  */
   .video-modal {
     position: fixed;
     inset: 0;
@@ -362,7 +362,7 @@ const reviews: Review[] = [
     background-color: rgba(255, 255, 255, 0.3);
   }
 
-  /* ===== АДАПТИВ ===== */
+  /*  АДАПТИВ  */
   @media (max-width: 640px) {
     .review-card {
       flex-direction: column;
@@ -372,7 +372,8 @@ const reviews: Review[] = [
     .review-card__media {
       width: 100%;
       aspect-ratio: 16 / 9;
-      height: 500px;
+      height: auto;
+      max-height: 500px;
     }
 
     .reviews__arrow {
@@ -383,7 +384,7 @@ const reviews: Review[] = [
 </style>
 
 <script>
-  // ===== Видео-модалка для отзывов =====
+  //  Видео-модалка для отзывов 
   const reviewTriggers = document.querySelectorAll<HTMLButtonElement>('[data-review-trigger]');
   const reviewModal = document.querySelector('[data-review-modal]');
   const reviewCloseButtons = reviewModal?.querySelectorAll('[data-review-close]');
@@ -422,14 +423,16 @@ const reviews: Review[] = [
     if (e.key === 'Escape') closeReviewModal();
   });
 
-  // ===== Бесконечный слайдер =====
+  //  Бесконечный слайдер 
 const viewport = document.querySelector<HTMLElement>('.reviews__viewport');
 const track = document.querySelector<HTMLElement>('.reviews__track');
 const dotsContainer = document.querySelector<HTMLElement>('.reviews__dots');
 const nextBtn = document.querySelector<HTMLButtonElement>('.reviews__arrow--next');
 const prevBtn = document.querySelector<HTMLButtonElement>('.reviews__arrow--prev');
 
-if (track && viewport) {
+function initSlider() {
+  if (!track || !viewport) return;
+  
   // Сохраняем как константы — TypeScript теперь точно знает что они не null
   const safeTrack: HTMLElement = track;
   const safeViewport: HTMLElement = viewport;
@@ -441,14 +444,20 @@ if (track && viewport) {
   originalSlides.forEach(slide => {
     const cloneEnd = slide.cloneNode(true) as HTMLElement;
     cloneEnd.setAttribute('aria-hidden', 'true');
+    cloneEnd.querySelectorAll('button, a, [tabindex]').forEach(el => {
+      el.setAttribute('tabindex', '-1');
+    });
     safeTrack.appendChild(cloneEnd);
   });
 
   originalSlides.forEach(slide => {
-    const cloneStart = slide.cloneNode(true) as HTMLElement;
-    cloneStart.setAttribute('aria-hidden', 'true');
-    safeTrack.prepend(cloneStart);
+  const cloneStart = slide.cloneNode(true) as HTMLElement;
+  cloneStart.setAttribute('aria-hidden', 'true');
+  cloneStart.querySelectorAll<HTMLElement>('button, a, [tabindex]').forEach(el => {
+    el.setAttribute('tabindex', '-1');
   });
+  safeTrack.prepend(cloneStart);
+});
 
   const allSlides = Array.from(safeTrack.querySelectorAll<HTMLElement>('.review-card'));
 
@@ -457,16 +466,25 @@ if (track && viewport) {
   let isTransitioning = false;
 
   function getPerView(): number {
-    const width = window.innerWidth;
-    if (width <= 640) return 1;
-    if (width <= 1024) return 2;
-    return 3;
-  }
+  const width = window.innerWidth;
+  let per = 3;
+  if (width <= 640) per = 1;
+  else if (width <= 1024) per = 2;
 
-  function getSlideStep(): number {
-    if (allSlides.length < 2) return allSlides[0]?.getBoundingClientRect().width ?? 0;
-    return allSlides[totalOriginal + 1].offsetLeft - allSlides[totalOriginal].offsetLeft;
+  // Не показываем больше карточек чем есть отзывов
+  return Math.min(per, totalOriginal);
+}
+
+  let cachedStep = 0;
+
+  function updateCachedStep() {
+  if (allSlides.length <= totalOriginal + 1) {
+    // Если слайдов недостаточно для вычисления шага — берём ширину первого
+    cachedStep = allSlides[totalOriginal]?.getBoundingClientRect().width ?? 0;
+    return;
   }
+  cachedStep = allSlides[totalOriginal + 1].offsetLeft - allSlides[totalOriginal].offsetLeft;
+}
 
   function renderDots() {
   if (!dotsContainer) return;
@@ -502,44 +520,47 @@ function updateDots() {
 }
 
   function goToSlide(index: number, animated = true) {
-    if (isTransitioning) return;
-    isTransitioning = true;
-    currentIndex = index;
+  if (isTransitioning) return;
+  isTransitioning = true;
+  currentIndex = index;
 
-    const step = getSlideStep();
-    safeTrack.style.transition = animated ? 'transform 0.4s ease' : 'none';
-    safeTrack.style.transform = `translateX(-${currentIndex * step}px)`;
+  safeTrack.style.transition = animated ? 'transform 0.4s ease' : 'none';
+  safeTrack.style.transform = `translateX(-${currentIndex * cachedStep}px)`;
 
+  updateDots();
+
+  setTimeout(() => {
+    if (currentIndex >= totalOriginal * 2) {
+      currentIndex -= totalOriginal;
+      safeTrack.style.transition = 'none';
+      safeTrack.style.transform = `translateX(-${currentIndex * cachedStep}px)`;
+    } else if (currentIndex < totalOriginal) {
+      currentIndex += totalOriginal;
+      safeTrack.style.transition = 'none';
+      safeTrack.style.transform = `translateX(-${currentIndex * cachedStep}px)`;
+    }
     updateDots();
-
-    setTimeout(() => {
-      if (currentIndex >= totalOriginal * 2) {
-        currentIndex -= totalOriginal;
-        safeTrack.style.transition = 'none';
-        safeTrack.style.transform = `translateX(-${currentIndex * getSlideStep()}px)`;
-      } else if (currentIndex < totalOriginal) {
-        currentIndex += totalOriginal;
-        safeTrack.style.transition = 'none';
-        safeTrack.style.transform = `translateX(-${currentIndex * getSlideStep()}px)`;
-      }
-      updateDots();
-      isTransitioning = false;
-    }, 400);
-  }
+    isTransitioning = false;
+  }, 400);
+}
 
   function recalc() {
-    perView = getPerView();
+  perView = getPerView();
 
-    allSlides.forEach(slide => {
-      const gap = 20;
-      slide.style.flex = `0 0 calc((100% - ${gap * (perView - 1)}px) / ${perView})`;
-      slide.style.marginRight = `${gap}px`;
-    });
+  allSlides.forEach(slide => {
+    const gap = 20;
+    slide.style.flex = `0 0 calc((100% - ${gap * (perView - 1)}px) / ${perView})`;
+    slide.style.marginRight = `${gap}px`;
+  });
 
-    safeTrack.style.transition = 'none';
-    safeTrack.style.transform = `translateX(-${currentIndex * getSlideStep()}px)`;
+  safeTrack.style.transition = 'none';
+
+  requestAnimationFrame(() => {
+    updateCachedStep();
+    safeTrack.style.transform = `translateX(-${currentIndex * cachedStep}px)`;
     renderDots();
-  }
+  });
+}
 
   nextBtn?.addEventListener('click', () => goToSlide(currentIndex + 1));
   prevBtn?.addEventListener('click', () => goToSlide(currentIndex - 1));
@@ -568,5 +589,17 @@ function updateDots() {
       }
     }
   });
+}
+
+// Отложенная инициализация слайдера до idle callback
+if ('requestIdleCallback' in window) {
+  requestIdleCallback(initSlider, { timeout: 1000 });
+} else {
+  // Fallback для старых браузеров
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initSlider, { once: true });
+  } else {
+    initSlider();
+  }
 }
 </script>
